@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>European invoices - ITFlow Modules</title>
+    <meta name="description" content="Turns your ITFlow invoices into the e-invoices Europe asks for: a PDF in the client&#039;s language with the e-invoice built in, and separate files for XRechnung and Peppol.">
+    <meta property="og:title" content="European invoices - ITFlow Modules">
+    <meta property="og:description" content="Turns your ITFlow invoices into the e-invoices Europe asks for: a PDF in the client&#039;s language with the e-invoice built in, and separate files for XRechnung and Peppol.">
+    <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/img/european-invoices.png">
+    <link rel="icon" href="../mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../page-362c5ba2.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">ITFlow Modules</a>
+      <nav aria-label="Site"><a href="../" class="on">Modules</a><a href="../help/">Help</a><a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Request a module</a><a href="https://github.com/MydsiIversen/itflow-modules">GitHub</a></nav>
+      <form class="search" action="../" role="search"><input type="search" name="q" id="search" placeholder="Search modules" aria-label="Search modules" autocomplete="off"></form>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="back"><a href="../">Modules</a> / <a href="../#billing">Billing</a></p>
+    <div class="title"><img src="../img/european-invoices.svg" alt="" width="44" height="44"><div><h1>European invoices <span class="version">1.0.0</span></h1><p>E-invoices and invoices in your client&#039;s language</p></div><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/european-invoices/">Open the demo</a></div>
+    <nav class="tabs" id="tabs" aria-label="European invoices"><a href="#overview">Overview</a><a href="#updates">Updates <span>1</span></a><a href="#discussion">Discussion <span data-stat="comments" data-of="european-invoices"></span></a></nav>
+    <div class="sides turned">
+      <div>
+        <section id="overview" class="tab">
+          <h2 id="install">Install</h2>
+          <div class="install"><pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install european-invoices</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="small">On your server, in ITFlow's folder. First time? <a href="../help/">See how</a>.</p>
+          <p class="lead">Turns your ITFlow invoices into the e-invoices Europe asks for: a PDF in the client&#039;s language with the e-invoice built in, and separate files for XRechnung and Peppol.</p>
+          <figure class="tv"><img src="../img/european-invoices.png" alt="A French invoice made by the module, in front of a Danish and a German one"></figure>
+          <ul class="features">
+            <li><h3>One PDF for people and machines</h3><p>The client reads the PDF, their bookkeeping reads the e-invoice inside it. That&#039;s what Germany calls ZUGFeRD and France calls Factur-X.</p></li>
+            <li><h3>XRechnung and Peppol</h3><p>Choose it for a client and you get the XML file as well, for the German public sector or for your Peppol provider.</p></li>
+            <li><h3>Ten languages</h3><p>English, Czech, Danish, Dutch, French, German, Italian, Polish, Portuguese and Spanish. Dates and amounts follow the language too.</p></li>
+            <li><h3>Scan to pay</h3><p>Invoices in euro get a code that banking apps in Europe can read. It fills in the account, the amount and the invoice number.</p></li>
+            <li><h3>Says what&#039;s missing</h3><p>No VAT ID, no country, no reason for leaving out VAT? Each invoice tells you what to fill in, with a link to the place.</p></li>
+            <li><h3>Send it from here</h3><p>Emails the invoice in the client&#039;s language through ITFlow&#039;s own mail queue, and notes it in the invoice&#039;s history.</p></li>
+          </ul>
+          <h2>Once it's installed</h2>
+          <ol class="steps">
+            <li>Open European invoices in ITFlow&#039;s menu and fill in Your details once: your IBAN, and your company number if your country wants it.</li>
+            <li>Check that your VAT ID in Company details starts with your country&#039;s letters, like DE123456789.</li>
+            <li>Make an invoice in ITFlow as usual. It shows up in the list, which tells you if something is missing.</li>
+            <li>Press Send to email it in the client&#039;s language, or PDF to download it. A draft becomes an e-invoice once it&#039;s sent.</li>
+            <li>Click a client&#039;s language to choose another one, or to switch them to XRechnung or Peppol.</li>
+          </ol>
+          <h2>Good to know</h2>
+          <dl class="questions">
+            <div><dt>Does it send through Peppol?</dt><dd>No. It makes the file, and your Peppol provider sends it. Most providers let you upload a file or email it to them.</dd></div>
+            <div><dt>What about the invoices ITFlow sends by itself?</dt><dd>They stay as they are, in English and without the e-invoice. That goes for recurring invoices and reminders too. Send the European one from this module.</dd></div>
+            <div><dt>How do I know the files are right?</dt><dd>Sample invoices of each kind pass the German validator for XRechnung and for Peppol, and the Mustang validator for the PDFs. If you charge VAT on many lines, the total can be a cent off what a strict checker works out, because ITFlow rounds each line. The rules allow that.</dd></div>
+            <div><dt>Can it read e-invoices I receive?</dt><dd>No, it only makes them.</dd></div>
+            <div><dt>Which invoices can&#039;t become e-invoices?</dt><dd>Those with a discount taken off after tax, and those with a tax rate made of several taxes. You still get the PDF, and the list says why.</dd></div>
+            <div><dt>Does it replace my accountant?</dt><dd>No. It writes down the VAT that is on your invoice. Whether that&#039;s the right VAT is for you and your accountant.</dd></div>
+          </dl>
+        </section>
+        <section id="updates" class="tab">
+          <h2>Updates</h2>
+          <ul class="changes">
+            <li><h3>1.0.0 <span><time datetime="2026-12-18">18 Dec 2026</time></span></h3><p>The first version.</p></li>
+          </ul>
+          <p>To get the newest: <code>sudo -u www-data php scripts/custom/modules.php update</code></p>
+        </section>
+        <section id="discussion" class="tab comments" data-issue="2">
+          <h2>Discussion</h2>
+          <p>Want something changed, or found a problem? Write it on GitHub and it shows up here. A thumbs up on the first post there counts as a like.</p>
+          <p><a class="button" href="https://github.com/MydsiIversen/itflow-modules/issues/2#new_comment_field">Write something</a></p>
+        </section>
+      </div>
+      <aside>
+        <dl class="facts"><div><dt>Author</dt><dd><a href="https://github.com/MydsiIversen">Mads Iversen</a></dd></div><div><dt>Downloads</dt><dd><span data-stat="downloads" data-of="european-invoices">Not counted yet</span></dd></div><div><dt>Likes</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/issues/2" data-stat="likes" data-of="european-invoices">Be the first</a></dd></div><div><dt>First release</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Last update</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Category</dt><dd><a href="../#billing">Billing</a></dd></div><div><dt>Needs</dt><dd>ITFlow 26.12.12 or later</dd></div><div><dt>Adds</dt><dd>One menu item, two tables</dd></div><div><dt>Price</dt><dd>Free, AGPL-3.0</dd></div><div><dt>Source</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/european-invoices">On GitHub</a></dd></div></dl>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div class="wide">
+      <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Independent, not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project.</p>
+      <p><a href="https://github.com/MydsiIversen/itflow-modules">Source</a> <a href="https://github.com/MydsiIversen/itflow-modules/issues">Report a problem</a> <a href="https://github.com/MydsiIversen/itflow-modules/blob/main/LICENSE">AGPL-3.0</a></p>
+    </div>
+  </footer>
+  <script src="../page-52648bf8.js" defer></script>
+</body>
+</html>

@@ -1,8 +1,19 @@
 {
     "format": 1,
-    "serial": 1797601203,
+    "serial": 1797606609,
     "installer_sha256": "47ee09365d7488c69ae98aa1ef099f63753eaac26d1ef61cb78962e7f027b547",
     "packages": {
+        "european-invoices": {
+            "kind": "module",
+            "name": "European invoices",
+            "summary": "E-invoices and invoices in your client's language",
+            "version": "1.0.0",
+            "itflow_min": "26.12.12",
+            "where": "It is in the agent menu, with all its settings.",
+            "file": "packages/european-invoices-1.0.0.json",
+            "release": "https://github.com/MydsiIversen/itflow-modules/releases/download/european-invoices-1.0.0/european-invoices-1.0.0.json",
+            "sha256": "af476355ab606fe7ac170bcf8f8810070e9e6b5b2fa323e931c4e76f82579a48"
+        },
         "wallboard": {
             "kind": "module",
             "name": "Wallboard",
