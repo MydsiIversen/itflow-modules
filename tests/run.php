@@ -8,10 +8,17 @@
  * Run as the user that owns that ITFlow's files. It makes its own signing key and packages.
  */
 
-$itflow = realpath($argv[1] ?? '') ?: exit("Give the folder of a throwaway ITFlow\n");
+$itflow = realpath($argv[1] ?? '') ?: stop('Give the folder of a throwaway ITFlow');
 $repo = dirname(__DIR__);
 $work = sys_get_temp_dir() . '/itflow-modules-test-' . getmypid();
 $failed = 0;
+
+/** exit() with a text would count as success. */
+function stop(string $why): never
+{
+    echo "FAILED: $why\n";
+    exit(1);
+}
 
 function check(string $what, bool $ok, string $more = ''): void
 {
@@ -49,12 +56,12 @@ function build(): void
 {
     global $work;
     [$code, $said] = run("php tools/build.php $work/key.pem $work/out", "$work/repo");
-    $code === 0 || exit("Build failed: $said\n");
+    $code === 0 || stop($said);
 }
 
 function info(string $version, array $more = []): string
 {
-    return json_encode($more + ['name' => 'Notes', 'summary' => 'Test', 'description' => 'Test', 'version' => $version, 'itflow_min' => '26.1.0',
+    return json_encode($more + ['name' => 'Notes', 'summary' => 'Test', 'description' => 'Test', 'version' => $version, 'itflow_min' => '26.1.0', 'demo' => '/agent/custom/test-notes/',
         'links' => [['name' => 'Notes', 'uri' => '/agent/custom/test-notes/', 'icon' => 'book', 'menu' => 'agent']]]);
 }
 
@@ -126,7 +133,7 @@ put("$notes/module.json", info('1.2.1'));
 put("$notes/sql/1.2.1.sql", "ALTER TABLE mod_test_notes__notes ADD COLUMN note_pinned tinyint DEFAULT 0;\n");
 
 $broken = "$work/repo/modules/test-broken";
-put("$broken/module.json", json_encode(['links' => []] + json_decode(info('1.0.0'), true)));
+put("$broken/module.json", json_encode(['links' => [], 'demo' => '/agent/custom/test-broken/'] + json_decode(info('1.0.0'), true)));
 put("$broken/agent/index.php", "<?php\n");
 put("$broken/sql/1.0.0.sql", "CREATE TABLE IF NOT EXISTS mod_test_broken__a (a_id int);\nCREATE TABLE IF NOT EXISTS mod_test_broken__b (b_id nonsense);\n");
 build();
