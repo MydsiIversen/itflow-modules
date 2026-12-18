@@ -1,13 +1,13 @@
 {
     "name": "Wallboard",
     "issue": 1,
-    "version": "1.0.1",
+    "version": "1.1.0",
     "summary": "Open tickets on a big screen",
-    "description": "A full-screen page for the office TV: how many tickets are open, unassigned, waiting for a reply from you, overdue or booked for today, the most urgent ones by due time, and how many each technician has. Updates itself every 30 seconds and counts the same way as ITFlow's own ticket list. Read-only.",
+    "description": "A full-screen page for the office TV: how many tickets are open, unassigned, waiting for a reply from you, overdue or booked for today, the next deadlines counting down, how many each technician has, and what just came in or got resolved. Tickets move as they change, and you choose how lively. Make a link for each TV that opens it without signing in, with or without client names. Counts the same way as ITFlow's own ticket list.",
     "itflow_min": "26.12.12",
     "demo": "/agent/custom/wallboard/",
     "where": "Open it from Wallboard in the agent menu.",
-    "screenshot_alt": "The wallboard with six counters, a list of urgent tickets and open tickets per technician",
+    "screenshot_alt": "The wallboard with six counters, deadlines counting down, open tickets per technician and the latest tickets",
     "links": [
         {
             "name": "Wallboard",

@@ -33,8 +33,27 @@ function ask(string $path, array $post = []): array
     return [curl_getinfo($curl, CURLINFO_RESPONSE_CODE), $body, (string) curl_getinfo($curl, CURLINFO_REDIRECT_URL)];
 }
 
+function check(string $what, bool $ok, string $more = ''): void
+{
+    global $failed;
+    echo ($ok ? 'ok    ' : 'FAIL  ') . $what . ($ok || $more === '' ? '' : "\n      " . substr(trim($more), 0, 600)) . "\n";
+    $failed += $ok ? 0 : 1;
+}
+
+/** The same request from a browser that isn't signed in. */
+function askSignedOut(string $path, array $post = []): array
+{
+    global $cookies;
+    $signed_in = $cookies;
+    $cookies = [];
+    $answer = ask($path, $post);
+    $cookies = $signed_in;
+    return $answer;
+}
+
 $log = tempnam(sys_get_temp_dir(), 'pages');
 $server = proc_open([PHP_BINARY, '-d', 'display_errors=1', '-d', 'error_reporting=32767', '-S', $address, '-t', $itflow], [['file', '/dev/null', 'r'], ['file', $log, 'w'], ['file', $log, 'w']], $pipes);
+register_shutdown_function(fn() => proc_terminate($server));
 for ($i = 0; $i < 50 && !@fsockopen('127.0.0.1', 8471); $i++) {
     usleep(100000);
 }
@@ -50,8 +69,11 @@ foreach (glob(dirname(__DIR__) . '/modules/*/module.json') as $file) {
     $ok = $code === 0 && $status === 200 && $error === '';
     echo ($ok ? 'ok    ' : 'FAIL  ') . "$slug opens with nothing in ITFlow" . ($ok ? '' : "\n      status $status $to $error " . ($code ? implode(' ', $said) : '')) . "\n";
     $failed += $ok ? 0 : 1;
+    // What else a module wants to be sure of: modules/<name>/test.php, with ask() and check()
+    if ($ok && is_file(dirname($file) . '/test.php')) {
+        require dirname($file) . '/test.php';
+    }
 }
-proc_terminate($server);
 unlink($log);
 echo $failed ? "\n$failed FAILED\n" : "All pages open\n";
 exit($failed ? 1 : 0);

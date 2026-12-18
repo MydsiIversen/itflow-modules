@@ -50,6 +50,7 @@ modules/<name>/
     agent/             becomes agent/custom/<name>/   (also admin/, client/, guest/)
     sql/1.0.0.sql      its tables, if any; later versions get a file each with one statement
     screenshot.png
+    test.php           more to check than that its demo page opens, if any
 ```
 
 `modules/wallboard` is a small one to start from. ITFlow's own [CONTRIBUTING.md](https://github.com/itflow-org/itflow/blob/master/CONTRIBUTING.md) has the security rules; they apply to modules too.
