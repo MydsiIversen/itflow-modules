@@ -29,7 +29,7 @@ function e($text): string
 function layout(string $title, string $description, string $picture, string $base, string $body): string
 {
     return strtr(file_get_contents(__DIR__ . '/layout.html'), ['{{title}}' => e($title), '{{description}}' => e($description), '{{picture}}' => e(SITE . $picture),
-        '{{base}}' => $base, '{{repo}}' => REPO, '{{body}}' => $body]);
+        '{{base}}' => $base, '{{icon}}' => basename($picture, '.png'), '{{repo}}' => REPO, '{{body}}' => $body]);
 }
 
 /** What a package puts into an ITFlow, read from the package itself. */
@@ -55,100 +55,113 @@ function preview(string $slug, array $info, string $folder, string $base): strin
     return is_file("$folder/screenshot.png") ? "<figure class=\"tv\"><img src=\"{$base}img/$slug.png\" alt=\"$alt\"></figure>" : '';
 }
 
-/** One module on the front page, or among the others of its category. */
-function card(string $slug, array $info, string $folder, string $base): string
+/** When a module last changed: the date of its current version. */
+function updated(array $info): string
 {
-    $words = e(mb_strtolower(implode(' ', [$info['name'], $info['summary'], $info['description'], ...array_column($info['features'] ?? [], 'title')])));
-    return "        <li class=\"card\" id=\"$slug\" data-words=\"$words\">"
-        . (is_file("$folder/screenshot.png") ? "<img src=\"{$base}img/$slug.png\" alt=\"\" loading=\"lazy\">" : '')
-        . "<h3><a href=\"$base$slug/\">" . e($info['name']) . '</a></h3><p>' . e($info['summary']) . "</p></li>\n";
+    return $info['changes'][$info['version']]['date'];
 }
 
-/** The front page. $packages: slug => [info, package, folder], each info with its category. */
+function day(string $date): string
+{
+    return '<time datetime="' . $date . '">' . date('j M Y', strtotime($date)) . '</time>';
+}
+
+/** A number that GitHub keeps, filled in by page.js: downloads, likes or comments. */
+function githubNumber(string $what, string $slug, string $one, string $many): string
+{
+    return "<span class=\"stat\" data-stat=\"$what\" data-of=\"$slug\" data-one=\"$one\" data-many=\"$many\" hidden></span>";
+}
+
+/** A line in the list. */
+function row(string $slug, array $info, string $base): string
+{
+    $words = e(mb_strtolower(implode(' ', [$info['name'], $info['summary'], $info['description'], CATEGORIES[$info['category']][0], ...array_column($info['features'] ?? [], 'title')])));
+    return "        <li class=\"row\" id=\"$slug\" data-category=\"{$info['category']}\" data-words=\"$words\" data-name=\"" . e(mb_strtolower($info['name'])) . '" data-updated="' . updated($info) . "\" data-added=\"{$info['added']}\" data-issue=\"" . intval($info['issue'] ?? 0) . "\">\n"
+        . "          <img src=\"{$base}img/$slug.svg\" alt=\"\" width=\"56\" height=\"56\">\n"
+        . "          <div><h3><a href=\"$base$slug/\">" . e($info['name']) . '</a> <span class="version">' . e($info['version']) . "</span></h3>\n"
+        . '            <p>' . e($info['summary']) . "</p>\n"
+        . '            <p class="by">Mads Iversen, ' . day($info['added']) . ', ' . e(CATEGORIES[$info['category']][0]) . "</p></div>\n"
+        . '          <div class="numbers">' . githubNumber('downloads', $slug, 'download', 'downloads') . githubNumber('likes', $slug, 'like', 'likes') . '<span>Updated ' . day(updated($info)) . "</span></div>\n        </li>\n";
+}
+
+/** The front page: the list, the categories beside it. $packages: slug => [info, package, folder]. */
 function frontPage(array $packages): string
 {
-    $by_category = array_fill_keys(array_keys(CATEGORIES), []);
-    foreach ($packages as $slug => [$info]) {
-        $by_category[$info['category']][] = $slug;
+    uasort($packages, fn($a, $b) => strcmp(updated($b[0]), updated($a[0])) ?: strcasecmp($a[0]['name'], $b[0]['name']));
+    $count = array_count_values(array_map(fn($package) => $package[0]['category'], $packages));
+    $categories = '<li><a href="#all" class="on">All modules <span>' . count($packages) . '</span></a></li>';
+    foreach (CATEGORIES as $category => [$name, $about]) {
+        $here = $count[$category] ?? 0;
+        $categories .= $here ? "<li><a href=\"#$category\" title=\"" . e($about) . '">' . e($name) . " <span>$here</span></a></li>" : '<li><span class="empty" title="' . e($about) . '">' . e($name) . ' <span>0</span></span></li>';
     }
-    $by_category = array_filter($by_category);
-
-    // The newest with something to show has the TV
-    $newest = array_filter($packages, fn($package) => is_file("$package[2]/preview.mp4") || is_file("$package[2]/screenshot.png"));
-    uasort($newest, fn($a, $b) => strcmp($b[0]['added'], $a[0]['added']));
-    $slug = array_key_first($newest);
-    $show = $slug === null ? '' : '      <div class="newest">' . preview($slug, $newest[$slug][0], $newest[$slug][2], '') . "<p>Newest: <a href=\"$slug/\">" . e($newest[$slug][0]['name']) . "</a></p></div>\n";
-
-    $body = "  <header>\n    <div class=\"wide hero front\">\n      <div>\n        <h1>More for your ITFlow, one line away</h1>\n"
-        . "        <p>Free modules for the ITFlow you host yourself. Try each one live, then paste one line to install it.</p>\n      </div>\n$show    </div>\n  </header>\n  <main class=\"wide\">\n";
-
-    // Ways through a long list, once it is one
-    $ways = '';
-    if (count($packages) >= 8) {
-        $ways .= '      <label class="search" hidden>Search <input type="search" id="search" placeholder="Like invoice, or TV" autocomplete="off"></label>' . "\n";
-    }
-    if (count($by_category) >= 2) {
-        $ways .= '      <ul>' . implode('', array_map(fn($category) => "<li><a href=\"#$category\">" . e(CATEGORIES[$category][0]) . ' <span>' . count($by_category[$category]) . '</span></a></li>', array_keys($by_category))) . "</ul>\n";
-    }
-    $body .= $ways === '' ? '' : "    <nav class=\"ways\" aria-label=\"Modules\">\n$ways    </nav>\n";
-
-    // Small categories share a row: each is as wide as it has modules, up to the four that fit
-    $body .= "    <div class=\"categories\">\n";
-    foreach ($by_category as $category => $slugs) {
-        usort($slugs, fn($a, $b) => strcasecmp($packages[$a][0]['name'], $packages[$b][0]['name']));
-        $body .= "    <section class=\"category\" id=\"$category\" style=\"--n: " . min(4, count($slugs)) . "\">\n      <h2>" . e(CATEGORIES[$category][0]) . "</h2>\n      <p>" . e(CATEGORIES[$category][1]) . "</p>\n      <ul class=\"cards\">\n"
-            . implode('', array_map(fn($slug) => card($slug, $packages[$slug][0], $packages[$slug][2], ''), $slugs)) . "      </ul>\n    </section>\n";
-    }
-    // With only a few, the question takes the rest of their row
-    $few = count($by_category) === 1 && count($packages) < 4;
-    $ask = "    <aside" . ($few ? ' style="--n: ' . (4 - count($packages)) . '"' : '') . ">\n      <h2>What's missing in your ITFlow?</h2>\n      <p>Tell me, and it might be the next module. <a href=\"" . REPO . "/issues/new?title=Module%20request%3A%20\">Ask for a module</a></p>\n    </aside>\n";
-    $body .= ($few ? $ask : '') . "    </div>\n    <p class=\"nothing\" hidden>Nothing like that here yet.</p>\n" . ($few ? '' : $ask)
-        . file_get_contents(__DIR__ . '/know.html') . "  </main>";
-    return layout('Modules for ITFlow', 'Free modules for the ITFlow you host yourself. Try each one live, then install it with one line.', "img/$slug.png", '', $body);
+    $body = "  <header>\n    <div class=\"wide top\">\n      <div>\n        <h1>Modules for ITFlow</h1>\n"
+        . "        <p>Free add-ons for the ITFlow you host yourself. Try them live, install them with one line.</p>\n      </div>\n"
+        . "      <label class=\"search\" hidden><span>Search</span> <input type=\"search\" id=\"search\" placeholder=\"Search modules\" autocomplete=\"off\"></label>\n    </div>\n  </header>\n"
+        . "  <main class=\"wide sides\">\n    <nav class=\"side\" aria-label=\"Categories\">\n      <h2>Categories</h2>\n      <ul class=\"categories\">$categories</ul>\n"
+        . "      <h2>Missing something?</h2>\n      <p><a href=\"" . REPO . "/issues/new?title=Module%20request%3A%20\">Ask for a module</a></p>\n      <h2>New here?</h2>\n      <p><a href=\"#know\">Before you install</a></p>\n    </nav>\n"
+        . "    <div>\n      <div class=\"tabs\" id=\"sort\" hidden>"
+        . implode('', array_map(fn($by, $name) => "<button type=\"button\" data-by=\"$by\">$name</button>", ['updated', 'added', 'downloads', 'likes', 'name'], ['Last updated', 'Newest', 'Most downloaded', 'Most liked', 'A to Z'])) . "</div>\n"
+        . "      <ul class=\"list\" id=\"list\">\n" . implode('', array_map(fn($slug) => row($slug, $packages[$slug][0], ''), array_keys($packages))) . "      </ul>\n"
+        . "      <p class=\"nothing\" hidden>Nothing like that here yet. <a href=\"" . REPO . "/issues/new?title=Module%20request%3A%20\">Ask for it</a>.</p>\n"
+        . file_get_contents(__DIR__ . '/know.html') . "    </div>\n  </main>";
+    return layout('Modules for ITFlow', 'Free add-ons for the ITFlow you host yourself. Try them live, install them with one line.', 'img/' . array_key_first($packages) . '.png', '', $body);
 }
 
-/** A module's own page. */
+/** A module's own page: what it is, its updates and what people say, with the facts beside it. */
 function modulePage(string $slug, array $packages): string
 {
     [$info, $package, $folder] = $packages[$slug];
     $fix = $package['kind'] === 'fix';
     [$category] = CATEGORIES[$info['category']];
     $fits = $info['itflow_min'] . (empty($info['itflow_max']) ? ' or later' : ($info['itflow_max'] === $info['itflow_min'] ? '' : ' to ' . $info['itflow_max']));
-    $demo = empty($info['demo']) ? '' : '<a class="button" href="' . e(DEMO . $info['demo']) . '">Open the demo</a> ';
+    $thread = empty($info['issue']) ? '' : REPO . '/issues/' . intval($info['issue']);
+    $demo = empty($info['demo']) ? '' : '<a class="button" href="' . e(DEMO . $info['demo']) . '">Open the demo</a>';
 
-    $body = "  <header>\n    <div class=\"wide\"><p class=\"back\"><a href=\"../\">All modules</a> / <a href=\"../#{$info['category']}\">" . e($category) . "</a></p></div>\n    <div class=\"wide hero\">\n      <div>\n"
-        . '        <h1>' . e($info['name']) . "</h1>\n        <p>" . e($info['description']) . "</p>\n"
-        . "        <p class=\"actions\">$demo<a href=\"#install\">Install it</a></p>\n"
-        . ($demo === '' ? '' : "        <p class=\"small\">No sign-up. Made-up data, fresh every night.</p>\n")
-        . "      </div>\n      " . preview($slug, $info, $folder, '../') . "\n    </div>\n  </header>\n  <main class=\"wide\">\n";
+    $body = "  <header>\n    <div class=\"wide\"><p class=\"back\"><a href=\"../\">All modules</a> / <a href=\"../#{$info['category']}\">" . e($category) . "</a></p></div>\n"
+        . "    <div class=\"wide title\">\n      <img src=\"../img/$slug.svg\" alt=\"\" width=\"72\" height=\"72\">\n"
+        . '      <div><h1>' . e($info['name']) . ' <span class="version">' . e($info['version']) . "</span></h1>\n        <p>" . e($info['summary']) . "</p></div>\n      $demo\n    </div>\n  </header>\n"
+        . "  <main class=\"wide\">\n    <nav class=\"tabs\" id=\"tabs\"><a href=\"#overview\">Overview</a><a href=\"#updates\">Updates <span>" . count($info['changes']) . '</span></a>'
+        . ($thread === '' ? '' : '<a href="#discussion">Discussion ' . "<span data-stat=\"comments\" data-of=\"$slug\"></span></a>") . "</nav>\n    <div class=\"sides turned\">\n      <div>\n";
 
+    // ---------- overview ----------
+    $body .= "        <section id=\"overview\" class=\"tab\">\n          <h2 id=\"install\">Install</h2>\n"
+        . "          <div class=\"install\"><pre><code>curl -fsSL " . SITE . "modules.php | sudo -u www-data php -- install $slug</code></pre><button type=\"button\" class=\"copy\" hidden>Copy</button></div>\n"
+        . "          <p class=\"small\">On your server, in ITFlow's folder. First time? <a href=\"../#know\">Read this first</a>.</p>\n"
+        . '          <p class="lead">' . e($info['description']) . "</p>\n          " . preview($slug, $info, $folder, '../') . "\n";
     if (!empty($info['features'])) {
-        $body .= "    <ul class=\"features\">\n" . implode('', array_map(fn($feature) => '      <li><h3>' . e($feature['title']) . '</h3><p>' . e($feature['text']) . "</p></li>\n", $info['features'])) . "    </ul>\n";
+        $body .= "          <ul class=\"features\">\n" . implode('', array_map(fn($feature) => '            <li><h3>' . e($feature['title']) . '</h3><p>' . e($feature['text']) . "</p></li>\n", $info['features'])) . "          </ul>\n";
     }
-
-    $facts = ['Version' => e($info['version']), 'Needs' => 'ITFlow ' . e($fits), $fix ? 'What it does' : 'Adds' => e(adds($package)) . '.', 'Price' => 'Free, AGPL-3.0',
-        'Source' => '<a href="' . REPO . '/tree/main/' . ($fix ? 'fixes' : 'modules') . "/$slug\">Read it on GitHub</a>"];
-    $body .= "    <div class=\"columns\" id=\"install\">\n      <div>\n        <h2>Install it</h2>\n"
-        . "        <p>On your server, in ITFlow's folder. First time? <a href=\"../#know\">Read this first</a>.</p>\n"
-        . "        <div class=\"install\"><pre><code>curl -fsSL " . SITE . "modules.php | sudo -u www-data php -- install $slug</code></pre><button type=\"button\" class=\"copy\" hidden>Copy</button></div>\n"
-        . (empty($info['steps']) ? '' : "        <h3>Then</h3>\n        <ol class=\"steps\">\n" . implode('', array_map(fn($step) => '          <li>' . e($step) . "</li>\n", $info['steps'])) . "        </ol>\n")
-        . "      </div>\n      <dl class=\"facts\">\n" . implode('', array_map(fn($what, $fact) => "        <div><dt>$what</dt><dd>$fact</dd></div>\n", array_keys($facts), $facts)) . "      </dl>\n    </div>\n";
-
     foreach ($info['images'] ?? [] as $image) {
-        $body .= "    <figure class=\"shot\"><a href=\"../img/$slug-{$image['file']}\"><img src=\"../img/$slug-{$image['file']}\" alt=\"See it larger\" loading=\"lazy\"></a><figcaption>" . e($image['caption']) . " Click it to see it larger.</figcaption></figure>\n";
+        $body .= "          <figure class=\"shot\"><a href=\"../img/$slug-{$image['file']}\"><img src=\"../img/$slug-{$image['file']}\" alt=\"See it larger\" loading=\"lazy\"></a><figcaption>" . e($image['caption']) . " Click it to see it larger.</figcaption></figure>\n";
+    }
+    if (!empty($info['steps'])) {
+        $body .= "          <h2>Once it's installed</h2>\n          <ol class=\"steps\">\n" . implode('', array_map(fn($step) => '            <li>' . e($step) . "</li>\n", $info['steps'])) . "          </ol>\n";
     }
     if (!empty($info['questions'])) {
-        $body .= "    <section class=\"know\">\n      <h2>Good to know</h2>\n      <dl>\n" . implode('', array_map(fn($question) => '        <div><dt>' . e($question['question']) . '</dt><dd>' . e($question['answer']) . "</dd></div>\n", $info['questions'])) . "      </dl>\n    </section>\n";
+        $body .= "          <h2>Good to know</h2>\n          <dl class=\"questions\">\n" . implode('', array_map(fn($question) => '            <div><dt>' . e($question['question']) . '</dt><dd>' . e($question['answer']) . "</dd></div>\n", $info['questions'])) . "          </dl>\n";
     }
-    $body .= "    <div class=\"columns even\">\n      <section>\n        <h2>What's new</h2>\n        <dl class=\"changes\">\n"
-        . implode('', array_map(fn($version, $change) => '          <div><dt>' . e($version) . '</dt><dd>' . e($change) . "</dd></div>\n", array_keys($info['changes']), $info['changes'])) . "        </dl>\n      </section>\n"
-        . (empty($info['issue']) ? '' : "      <section class=\"comments\" data-issue=\"" . intval($info['issue']) . "\">\n        <h2>Requests and comments</h2>\n"
-            . "        <p>Something you'd change? <a href=\"" . REPO . '/issues/' . intval($info['issue']) . "#new_comment_field\">Say so on GitHub</a></p>\n      </section>\n")
-        . "    </div>\n";
+    $body .= "        </section>\n";
 
-    $others = array_filter(array_keys($packages), fn($other) => $other !== $slug && $packages[$other][0]['category'] === $info['category']);
-    if ($others) {
-        $body .= "    <section class=\"category\">\n      <h2>More for " . e(mb_strtolower($category)) . "</h2>\n      <ul class=\"cards\">\n" . implode('', array_map(fn($other) => card($other, $packages[$other][0], $packages[$other][2], '../'), array_slice($others, 0, 4))) . "      </ul>\n    </section>\n";
+    // ---------- updates ----------
+    $body .= "        <section id=\"updates\" class=\"tab\">\n          <h2>Updates</h2>\n          <ul class=\"changes\">\n"
+        . implode('', array_map(fn($version, $change) => '            <li><h3>' . e($version) . ' <span>' . day($change['date']) . '</span></h3><p>' . e($change['text']) . "</p></li>\n", array_keys($info['changes']), $info['changes']))
+        . "          </ul>\n          <p>To get the newest: <code>sudo -u www-data php scripts/custom/modules.php update</code></p>\n        </section>\n";
+
+    // ---------- discussion ----------
+    if ($thread !== '') {
+        $body .= "        <section id=\"discussion\" class=\"tab comments\" data-issue=\"" . intval($info['issue']) . "\">\n          <h2>Discussion</h2>\n"
+            . "          <p>Want something changed, or found a problem? Write it on GitHub and it shows up here. A thumbs up on the first post there counts as a like.</p>\n"
+            . "          <p><a class=\"button\" href=\"$thread#new_comment_field\">Write something</a></p>\n        </section>\n";
     }
-    return layout("{$info['name']} for ITFlow", $info['description'], "img/$slug.png", '../', $body . '  </main>');
+
+    $facts = ['Author' => '<a href="https://github.com/MydsiIversen">Mads Iversen</a>', 'Downloads' => "<span data-stat=\"downloads\" data-of=\"$slug\">Not counted yet</span>", 'Likes' => $thread === '' ? '' : "<a href=\"$thread\" data-stat=\"likes\" data-of=\"$slug\">Be the first</a>",
+        'First release' => day($info['added']), 'Last update' => day(updated($info)), 'Category' => "<a href=\"../#{$info['category']}\">" . e($category) . '</a>', 'Needs' => 'ITFlow ' . e($fits),
+        $fix ? 'What it does' : 'Adds' => e(adds($package)) . '.', 'Price' => 'Free, AGPL-3.0', 'Source' => '<a href="' . REPO . '/tree/main/' . ($fix ? 'fixes' : 'modules') . "/$slug\">On GitHub</a>"];
+    $facts = array_filter($facts);
+    $body .= "      </div>\n      <aside>\n        <h2>Information</h2>\n        <dl class=\"facts\">" . implode('', array_map(fn($what, $fact) => "<div><dt>$what</dt><dd>$fact</dd></div>", array_keys($facts), $facts)) . "</dl>\n";
+    $others = array_slice(array_filter(array_keys($packages), fn($other) => $other !== $slug && $packages[$other][0]['category'] === $info['category']), 0, 5);
+    if ($others) {
+        $body .= '        <h2>More in ' . e(mb_strtolower($category)) . "</h2>\n        <ul class=\"more\">" . implode('', array_map(fn($other) => "<li><img src=\"../img/$other.svg\" alt=\"\" width=\"32\" height=\"32\"><a href=\"../$other/\">" . e($packages[$other][0]['name']) . '</a></li>', $others)) . "</ul>\n";
+    }
+    return layout("{$info['name']} for ITFlow", $info['description'], "img/$slug.png", '../', $body . "      </aside>\n    </div>\n  </main>");
 }

@@ -4,7 +4,7 @@
     "version": "1.1.1",
     "category": "support",
     "added": "2026-12-18",
-    "summary": "Open tickets on a big screen",
+    "summary": "Your service desk on the office TV",
     "description": "Put your service desk on the office TV. One look tells everyone what's waiting, what's late and who's on it.",
     "features": [
         {
@@ -57,10 +57,22 @@
         }
     ],
     "changes": {
-        "1.1.1": "The time left is in words, like 18 minutes or 3 days.",
-        "1.1.0": "A start page with every setting, animations, TV links and allowed addresses.",
-        "1.0.1": "Opens in an ITFlow where no ticket is assigned yet.",
-        "1.0.0": "The first version."
+        "1.1.1": {
+            "date": "2026-12-18",
+            "text": "The time left is in words, like 18 minutes or 3 days."
+        },
+        "1.1.0": {
+            "date": "2026-12-18",
+            "text": "A start page with every setting, animations, TV links and allowed addresses."
+        },
+        "1.0.1": {
+            "date": "2026-12-18",
+            "text": "Opens in an ITFlow where no ticket is assigned yet."
+        },
+        "1.0.0": {
+            "date": "2026-12-18",
+            "text": "The first version."
+        }
     },
     "images": [
         {

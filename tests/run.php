@@ -53,6 +53,9 @@ function put(string $file, string $text): void
     if (basename($file) === 'module.json') {
         file_put_contents(dirname($file) . '/screenshot.png', 'a picture');
     }
+    if (in_array(basename($file), ['module.json', 'fix.json'], true)) {
+        file_put_contents(dirname($file) . '/icon.svg', '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1 1"></svg>');
+    }
 }
 
 function build(): void
@@ -65,7 +68,7 @@ function build(): void
 function info(string $version, array $more = []): string
 {
     return json_encode($more + ['name' => 'Notes', 'summary' => 'Test', 'description' => 'Test', 'version' => $version, 'itflow_min' => '26.1.0', 'demo' => '/agent/custom/test-notes/',
-        'features' => array_fill(0, 3, ['title' => 'Point', 'text' => 'Explained']), 'category' => 'support', 'added' => '2026-01-01', 'steps' => ['Open it'], 'changes' => [$version => 'Test'],
+        'features' => array_fill(0, 3, ['title' => 'Point', 'text' => 'Explained']), 'category' => 'support', 'added' => '2026-01-01', 'steps' => ['Open it'], 'changes' => [$version => ['date' => '2026-01-01', 'text' => 'Test']],
         'links' => [['name' => 'Notes', 'uri' => '/agent/custom/test-notes/', 'icon' => 'book', 'menu' => 'agent']]]);
 }
 

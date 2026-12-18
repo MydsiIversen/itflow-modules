@@ -1,21 +1,117 @@
-// Search among many: every word has to be somewhere in a module's name, summary or points
-const search = document.getElementById('search');
-if (search) {
-    search.closest('label').hidden = false;
-    search.addEventListener('input', () => {
-        const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
-        let found = 0;
-        document.querySelectorAll('.category').forEach((category) => {
-            let here = 0;
-            category.querySelectorAll('.card').forEach((card) => {
-                card.hidden = !words.every((word) => card.dataset.words.includes(word));
-                here += card.hidden ? 0 : 1;
-            });
-            category.hidden = here === 0;
-            found += here;
-        });
-        document.querySelector('.nothing').hidden = found > 0;
+const REPO = 'https://api.github.com/repos/MydsiIversen/itflow-modules';
+document.documentElement.classList.add('js');
+
+// What GitHub knows: downloads of each release, likes and comments on each thread. Asked for once in ten minutes
+async function github(path) {
+    const kept = JSON.parse(sessionStorage.getItem(path) || 'null');
+    if (kept && Date.now() - kept.at < 600000) {
+        return kept.data;
+    }
+    const answer = await fetch(REPO + path);
+    if (!answer.ok) {
+        throw new Error(answer.status);
+    }
+    const data = await answer.json();
+    sessionStorage.setItem(path, JSON.stringify({ at: Date.now(), data }));
+    return data;
+}
+
+// The releases of a module are called <module>-<version>, like wallboard-1.1.1
+const numbers = Promise.all([github('/releases?per_page=100'), github('/issues?state=all&per_page=100')]).then(([releases, issues]) => {
+    const downloads = {};
+    releases.forEach((release) => {
+        const name = release.tag_name.replace(/-[0-9.]+$/, '');
+        downloads[name] = (downloads[name] || 0) + release.assets.reduce((sum, asset) => sum + asset.download_count, 0);
     });
+    const threads = new Map(issues.map((issue) => [issue.number, { likes: issue.reactions['+1'] + issue.reactions.heart, comments: issue.comments }]));
+    return { downloads, threads };
+}).catch(() => null);
+
+numbers.then((known) => {
+    if (!known) {
+        return;
+    }
+    const thread = document.querySelector('.comments');
+    document.querySelectorAll('[data-stat]').forEach((element) => {
+        const row = element.closest('.row');
+        const issue = Number(row ? row.dataset.issue : (thread ? thread.dataset.issue : 0));
+        const count = element.dataset.stat === 'downloads' ? known.downloads[element.dataset.of] : (known.threads.get(issue) || {})[element.dataset.stat];
+        if (row) {
+            row.dataset[element.dataset.stat] = count || 0;
+        }
+        // Nothing yet says nothing, rather than a zero
+        if (count) {
+            element.textContent = count.toLocaleString() + (element.dataset.one ? ' ' + (count === 1 ? element.dataset.one : element.dataset.many) : '');
+            element.hidden = false;
+        }
+    });
+});
+
+// ---------- the list: category, search and order ----------
+const list = document.getElementById('list');
+if (list) {
+    const rows = [...list.children];
+    const search = document.getElementById('search');
+    const order = document.getElementById('sort');
+    const links = [...document.querySelectorAll('.categories a')];
+    let by = 'updated';
+
+    const show = () => {
+        // An address from before modules had pages of their own, like #wallboard
+        const old = rows.find((row) => '#' + row.id === location.hash);
+        if (old) {
+            location.replace(old.id + '/');
+            return;
+        }
+        const category = links.some((link) => link.hash === location.hash) ? location.hash.slice(1) : 'all';
+        const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+        links.forEach((link) => link.classList.toggle('on', link.hash === '#' + category));
+        order.querySelectorAll('button').forEach((button) => button.classList.toggle('on', button.dataset.by === by));
+        rows.forEach((row) => {
+            row.hidden = (category !== 'all' && row.dataset.category !== category) || !words.every((word) => row.dataset.words.includes(word));
+        });
+        const name = (a, b) => a.dataset.name.localeCompare(b.dataset.name);
+        const compare = {
+            name,
+            updated: (a, b) => b.dataset.updated.localeCompare(a.dataset.updated) || name(a, b),
+            added: (a, b) => b.dataset.added.localeCompare(a.dataset.added) || name(a, b),
+            downloads: (a, b) => (b.dataset.downloads || 0) - (a.dataset.downloads || 0) || name(a, b),
+            likes: (a, b) => (b.dataset.likes || 0) - (a.dataset.likes || 0) || name(a, b),
+        }[by];
+        list.append(...rows.sort(compare));
+        document.querySelector('.nothing').hidden = rows.some((row) => !row.hidden);
+    };
+    search.closest('label').hidden = false;
+    order.hidden = false;
+    search.addEventListener('input', show);
+    addEventListener('hashchange', show);
+    order.addEventListener('click', (event) => {
+        by = event.target.dataset.by || by;
+        show();
+    });
+    show();
+}
+
+// ---------- a module: one tab at a time ----------
+const tabs = document.getElementById('tabs');
+if (tabs) {
+    const open = () => {
+        const target = document.getElementById(location.hash.slice(1));
+        const tab = (target && target.closest('.tab')) || document.getElementById('overview');
+        document.querySelectorAll('.tab').forEach((section) => section.classList.toggle('open', section === tab));
+        tabs.querySelectorAll('a').forEach((link) => link.classList.toggle('on', link.hash === '#' + tab.id));
+    };
+    tabs.addEventListener('click', (event) => {
+        const link = event.target.closest('a');
+        if (link) {
+            // Without the jump down the page a link to it would make
+            event.preventDefault();
+            history.replaceState(null, '', link.hash);
+            open();
+        }
+    });
+    addEventListener('hashchange', open);
+    open();
 }
 
 // The recordings: pause and play, and still from the start for who asked their system for less movement
@@ -60,10 +156,10 @@ document.querySelectorAll('.copy').forEach((button) => {
 
 // Shows each module's comments from its GitHub thread. Without them the link to the thread is still there
 document.querySelectorAll('.comments').forEach(async (section) => {
-    const shown = 10;
+    const shown = 20;
     let comments;
     try {
-        const answer = await fetch('https://api.github.com/repos/MydsiIversen/itflow-modules/issues/' + section.dataset.issue + '/comments?per_page=100',
+        const answer = await fetch(REPO + '/issues/' + section.dataset.issue + '/comments?per_page=100',
             { headers: { Accept: 'application/vnd.github.text+json' } });
         comments = answer.ok ? await answer.json() : [];
     } catch (error) {
@@ -86,8 +182,8 @@ document.querySelectorAll('.comments').forEach(async (section) => {
         item.append(name, ' ', when, text);
         list.append(item);
     });
-    section.querySelector('h2').after(list);
+    section.append(list);
     if (comments.length > shown) {
-        section.querySelector('p:last-child').append(' (' + (comments.length - shown) + ' earlier ones are there)');
+        list.insertAdjacentText('beforebegin', (comments.length - shown) + ' earlier ones are on GitHub.');
     }
 });

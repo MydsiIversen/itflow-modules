@@ -35,6 +35,8 @@ The installer keeps itself in `scripts/custom/modules.php`:
 - An install that fails is undone. It never runs as root.
 - ITFlow's updates leave `custom/` folders alone, so modules stay.
 
+Nothing calls home. Each version is also a GitHub release, and the number of downloads on the site is GitHub's count of those.
+
 A module runs inside ITFlow with the access of whoever opens it. Read the source first; they are kept short for that reason.
 
 ## Fixes
@@ -50,7 +52,8 @@ modules/<name>/
                        six points), steps (once it is installed), changes (by version), maybe questions and images
     agent/             becomes agent/custom/<name>/   (also admin/, client/, guest/)
     sql/1.0.0.sql      its tables, if any; later versions get a file each with one statement
-    screenshot.png     16 by 9, for its card - and, if you have one, a short recording: preview.mp4 with its first frame, preview.jpg
+    icon.svg           square, for the list
+    screenshot.png     16 by 9 - and, if you have one, a short recording: preview.mp4 with its first frame, preview.jpg
     test.php           more to check than that its demo page opens, if any
 ```
 

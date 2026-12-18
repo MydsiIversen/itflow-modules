@@ -32,6 +32,11 @@ function readInfo(string $folder, string $file): array
     !in_array($slug, ['img', 'font', 'packages'], true) || stop("$slug is a folder of the site already");
     preg_match('/^\d{4}-\d\d-\d\d$/', $info['added'] ?? '') || stop("$slug: added is the day it came, like 2026-12-18");
     !empty($info['changes'][$info['version']]) || stop("$slug: changes has to say what is new in {$info['version']}");
+    foreach ($info['changes'] as $version => $change) {
+        !empty($change['text']) && preg_match('/^\d{4}-\d\d-\d\d$/', $change['date'] ?? '') || stop("$slug: changes for $version needs a date and a text");
+    }
+    $icon = (string) @file_get_contents("$folder/icon.svg");
+    str_starts_with($icon, '<svg') && !preg_match('/<script|\son\w+=|href=/i', $icon) || stop("$slug needs an icon.svg, square and only shapes");
     return $info;
 }
 
@@ -94,7 +99,7 @@ foreach (glob('modules/*', GLOB_ONLYDIR) as $folder) {
     $points = array_filter($info['features'] ?? [], fn($feature) => !empty($feature['title']) && !empty($feature['text']));
     count($points) >= 3 && count($points) <= 6 && $points === ($info['features'] ?? []) || stop("$slug: features has to explain it in three to six points, each with a title and a text");
     isset(CATEGORIES[$info['category'] ?? '']) && $info['category'] !== 'fixes' || stop("$slug: category has to be one of " . implode(', ', array_diff(array_keys(CATEGORIES), ['fixes'])));
-    is_file("$folder/screenshot.png") || stop("$slug has no screenshot.png, 16 by 9, for its card");
+    is_file("$folder/screenshot.png") || stop("$slug has no screenshot.png, 16 by 9, for its page");
     !empty($info['steps']) || stop("$slug: steps has to say what to do once it is installed");
     foreach ($info['images'] ?? [] as $image) {
         preg_match('/^[a-z0-9-]+\.png$/', $image['file'] ?? '') && is_file("$folder/{$image['file']}") && !empty($image['caption']) || stop("$slug: an image needs its .png file and a caption");
@@ -130,9 +135,9 @@ foreach ($packages as $slug => [$info, $package, $folder]) {
     $index['packages'][$slug] = array_filter([
         'kind' => $package['kind'], 'name' => $info['name'], 'summary' => $info['summary'], 'version' => $info['version'],
         'itflow_min' => $info['itflow_min'], 'itflow_max' => $info['itflow_max'] ?? '', 'where' => $info['where'] ?? '',
-        'file' => $file, 'sha256' => hash('sha256', $json),
+        'file' => $file, 'release' => REPO . "/releases/download/$slug-{$info['version']}/$slug-{$info['version']}.json", 'sha256' => hash('sha256', $json),
     ], fn($value) => $value !== '');
-    foreach (['screenshot.png' => "$slug.png", 'preview.mp4' => "$slug.mp4", 'preview.jpg' => "$slug.jpg"] + array_map(fn($file) => "$slug-$file", array_column($info['images'] ?? [], 'file', 'file')) as $file => $as) {
+    foreach (['icon.svg' => "$slug.svg", 'screenshot.png' => "$slug.png", 'preview.mp4' => "$slug.mp4", 'preview.jpg' => "$slug.jpg"] + array_map(fn($file) => "$slug-$file", array_column($info['images'] ?? [], 'file', 'file')) as $file => $as) {
         if (is_file("$folder/$file")) {
             copy("$folder/$file", "$out/img/$as");
         }
