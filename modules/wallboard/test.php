@@ -23,13 +23,16 @@ $count = fn(string $table) => $mysqli->query("SELECT COUNT(*) FROM mod_wallboard
 $mysqli->query("INSERT INTO clients SET client_name = 'Secret Client', client_currency_code = 'USD'");
 $mysqli->query("INSERT INTO tickets SET ticket_prefix = 'T-', ticket_number = 7, ticket_subject = 'Secret subject', ticket_details = '', ticket_status = 1, ticket_created_by = 0,
     ticket_priority = 'High', ticket_client_id = {$mysqli->insert_id}, ticket_due_at = NOW() + INTERVAL 1 HOUR, ticket_created_at = NOW()");
-$mysqli->query("INSERT INTO tickets SET ticket_prefix = 'T-', ticket_number = 8, ticket_subject = 'Far away', ticket_details = '', ticket_status = 1, ticket_created_by = 0,
-    ticket_priority = 'Low', ticket_client_id = 0, ticket_due_at = NOW() + INTERVAL 400 DAY, ticket_created_at = NOW()");
-[, $body] = ask("{$start}board.php");
-foreach ([7, 8] as $number) {
-    [$year, $long, $short] = $mysqli->query("SELECT YEAR(ticket_due_at), DATE_FORMAT(ticket_due_at, '%y:%m:%d:%H:%i'), DATE_FORMAT(ticket_due_at, '%d:%H:%i') FROM tickets WHERE ticket_number = $number")->fetch_row();
-    $want = $year == date('Y') ? $short : $long;
-    check("due is shown as $want", str_contains($body, "<td class=\"due\">$want</td>"), strip_tags($body));
+// A little over each, as the page is asked for a moment later
+$due = ['-5 DAY' => '5 days late', '-61 MINUTE' => '1 hour late', '-330 SECOND' => '5 minutes late', '-10 SECOND' => '1 minute late', '30 SECOND' => '1 minute', '1110 SECOND' => '18 minutes',
+    '61 MINUTE' => '1 hour', '1110 MINUTE' => '18 hours', '73 HOUR' => '3 days', '45 DAY' => '1 month', '400 DAY' => '1 year'];
+$mysqli->query("DELETE FROM tickets WHERE ticket_number = 8");
+foreach ($due as $interval => $want) {
+    $mysqli->query("INSERT INTO tickets SET ticket_prefix = 'T-', ticket_number = 8, ticket_subject = 'Due', ticket_details = '', ticket_status = 1, ticket_created_by = 0,
+        ticket_priority = 'Low', ticket_client_id = 0, ticket_due_at = NOW() + INTERVAL $interval, ticket_created_at = NOW()");
+    [, $body] = ask("{$start}board.php");
+    $mysqli->query("DELETE FROM tickets WHERE ticket_number = 8");
+    check("due $interval from now is \"$want\"", str_contains($body, "<td class=\"due\">$want</td>"), strip_tags($body));
 }
 
 [$status, $page] = ask($start);

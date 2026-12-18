@@ -10,6 +10,19 @@
 
 isset($wallboard) || exit;
 
+/** Time left in its largest whole unit, like 18 minutes or 3 days - with "late" once it has passed. */
+function wallboardTimeLeft(int $seconds): string
+{
+    $units = ['year' => 365 * 86400, 'month' => 30 * 86400, 'day' => 86400, 'hour' => 3600, 'minute' => 60];
+    foreach ($units as $unit => $length) {
+        $count = max(intdiv(abs($seconds), $length), $unit === 'minute' ? 1 : 0);
+        if ($count) {
+            break;
+        }
+    }
+    return "$count $unit" . ($count === 1 ? '' : 's') . ($seconds < 0 ? ' late' : '');
+}
+
 $wallboard_from = 'FROM tickets
     LEFT JOIN clients ON ticket_client_id = client_id
     LEFT JOIN users ON ticket_assigned_to = user_id
@@ -67,8 +80,7 @@ if ($wallboard['view'] !== 'numbers') {
         <?php while ($row = mysqli_fetch_assoc($wallboard_sql)) {
             $ticket_id = intval($row['ticket_id']);
             $due = intval(strtotime($row['wallboard_due']));
-            // Day, hour and minute - with the year and month in front when it isn't this year
-            $due_text = date(date('Y', $due) === date('Y') ? 'd:H:i' : 'y:m:d:H:i', $due);
+            $due_text = wallboardTimeLeft($due - time());
             $number = escapeHtml($row['ticket_prefix'] . $row['ticket_number']);
             $subject = $wallboard['details'] ? escapeHtml($row['ticket_subject']) : '';
             $client = escapeHtml(ticketClientLabel($row));
