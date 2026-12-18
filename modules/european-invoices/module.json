@@ -1,5 +1,6 @@
 {
     "name": "European invoices",
+    "issue": 2,
     "version": "1.0.0",
     "category": "billing",
     "added": "2026-12-18",
