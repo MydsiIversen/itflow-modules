@@ -1,3 +1,23 @@
+// Search among many: every word has to be somewhere in a module's name, summary or points
+const search = document.getElementById('search');
+if (search) {
+    search.closest('label').hidden = false;
+    search.addEventListener('input', () => {
+        const words = search.value.toLowerCase().split(/\s+/).filter(Boolean);
+        let found = 0;
+        document.querySelectorAll('.category').forEach((category) => {
+            let here = 0;
+            category.querySelectorAll('.card').forEach((card) => {
+                card.hidden = !words.every((word) => card.dataset.words.includes(word));
+                here += card.hidden ? 0 : 1;
+            });
+            category.hidden = here === 0;
+            found += here;
+        });
+        document.querySelector('.nothing').hidden = found > 0;
+    });
+}
+
 // The recordings: pause and play, and still from the start for who asked their system for less movement
 document.querySelectorAll('.tv video').forEach((video) => {
     const button = video.parentElement.querySelector('.pause');
@@ -66,7 +86,7 @@ document.querySelectorAll('.comments').forEach(async (section) => {
         item.append(name, ' ', when, text);
         list.append(item);
     });
-    section.querySelector('h3').after(list);
+    section.querySelector('h2').after(list);
     if (comments.length > shown) {
         section.querySelector('p:last-child').append(' (' + (comments.length - shown) + ' earlier ones are there)');
     }

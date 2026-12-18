@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Wallboard for ITFlow</title>
+    <meta name="description" content="Put your service desk on the office TV. One look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it.">
+    <meta property="og:title" content="Wallboard for ITFlow">
+    <meta property="og:description" content="Put your service desk on the office TV. One look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it.">
+    <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/img/wallboard.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="../font/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../page.css">
+</head>
+<body>
+  <header>
+    <div class="wide"><p class="back"><a href="../">All modules</a> / <a href="../#support">Support</a></p></div>
+    <div class="wide hero">
+      <div>
+        <h1>Wallboard</h1>
+        <p>Put your service desk on the office TV. One look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it.</p>
+        <p class="actions"><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/wallboard/screen.php">Open the demo</a> <a href="#install">Install it</a></p>
+        <p class="small">No sign-up. Made-up data, fresh every night.</p>
+      </div>
+      <figure class="tv"><video src="../img/wallboard.mp4" poster="../img/wallboard.jpg" autoplay muted loop playsinline aria-label="The wallboard with six counters, the next deadlines, open tickets per technician and the latest tickets"></video><button type="button" class="pause">Pause</button></figure>
+    </div>
+  </header>
+  <main class="wide">
+    <ul class="features">
+      <li><h3>What&#039;s due next</h3><p>The twelve nearest deadlines, with the time left in plain words. Amber in the last half hour, red once it&#039;s late.</p></li>
+      <li><h3>Who has what</h3><p>Open tickets for each technician, and how many of them are overdue.</p></li>
+      <li><h3>Things move</h3><p>New tickets slide in, resolved ones leave in green, numbers count along. Choose off, calm or lively.</p></li>
+      <li><h3>A link for every TV</h3><p>Opens without signing in. Pick what each screen shows, and switch a link off whenever you like.</p></li>
+      <li><h3>Only where you allow it</h3><p>TV links open from the IP addresses you list and nowhere else. Client names stay hidden until you turn them on.</p></li>
+      <li><h3>Numbers you can trust</h3><p>It counts the same way as ITFlow&#039;s own ticket list, so the two always match.</p></li>
+    </ul>
+    <div class="columns" id="install">
+      <div>
+        <h2>Install it</h2>
+        <p>On your server, in ITFlow's folder. First time? <a href="../#know">Read this first</a>.</p>
+        <div class="install"><pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install wallboard</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+        <h3>Then</h3>
+        <ol class="steps">
+          <li>Open Tools &gt; Wallboard in ITFlow. That&#039;s the start page, with every setting.</li>
+          <li>Press Open the wallboard to see it on your own screen, then Full screen.</li>
+          <li>For a TV, add your office&#039;s IP address under Allowed addresses. Then make a TV link and open it on the TV.</li>
+          <li>Opened the TV first? It&#039;s refused, and the start page offers to allow that address with one click.</li>
+        </ol>
+      </div>
+      <dl class="facts">
+        <div><dt>Version</dt><dd>1.1.1</dd></div>
+        <div><dt>Needs</dt><dd>ITFlow 26.12.12 or later</dd></div>
+        <div><dt>Adds</dt><dd>One menu item and three tables of its own. ITFlow&#039;s own files stay untouched.</dd></div>
+        <div><dt>Price</dt><dd>Free, AGPL-3.0</dd></div>
+        <div><dt>Source</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/wallboard">Read it on GitHub</a></dd></div>
+      </dl>
+    </div>
+    <figure class="shot"><a href="../img/wallboard-settings.png"><img src="../img/wallboard-settings.png" alt="See it larger" loading="lazy"></a><figcaption>Every setting on one page: TV links, allowed addresses and your own view. Click it to see it larger.</figcaption></figure>
+    <section class="know">
+      <h2>Good to know</h2>
+      <dl>
+        <div><dt>Who can see what?</dt><dd>Signed in, you see the clients you may see in ITFlow. A TV link shows tickets from every client, so it needs an allowed address and hides names and subjects at first. Only admins make TV links.</dd></div>
+        <div><dt>How fresh is it?</dt><dd>It looks at ITFlow every 10 seconds. If ITFlow can&#039;t be reached, the board says so, and from when the numbers are.</dd></div>
+        <div><dt>Does it work behind a proxy?</dt><dd>Yes, when ITFlow knows about the proxy. If it doesn&#039;t, TV links stay closed and the start page tells you what to set.</dd></div>
+        <div><dt>Which TVs does it work on?</dt><dd>Any with a current web browser, or with a small computer or stick behind it. The browser needs no keyboard once the link is open.</dd></div>
+      </dl>
+    </section>
+    <div class="columns even">
+      <section>
+        <h2>What's new</h2>
+        <dl class="changes">
+          <div><dt>1.1.1</dt><dd>The time left is in words, like 18 minutes or 3 days.</dd></div>
+          <div><dt>1.1.0</dt><dd>A start page with every setting, animations, TV links and allowed addresses.</dd></div>
+          <div><dt>1.0.1</dt><dd>Opens in an ITFlow where no ticket is assigned yet.</dd></div>
+          <div><dt>1.0.0</dt><dd>The first version.</dd></div>
+        </dl>
+      </section>
+      <section class="comments" data-issue="1">
+        <h2>Requests and comments</h2>
+        <p>Something you'd change? <a href="https://github.com/MydsiIversen/itflow-modules/issues/1#new_comment_field">Say so on GitHub</a></p>
+      </section>
+    </div>
+  </main>
+  <footer class="wide">
+    <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project, so please <a href="https://github.com/MydsiIversen/itflow-modules/issues">report problems here</a>, not to them. <a href="https://github.com/MydsiIversen/itflow-modules">Source</a>, AGPL-3.0.</p>
+  </footer>
+  <script src="../page.js" defer></script>
+</body>
+</html>

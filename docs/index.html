@@ -15,48 +15,30 @@
 </head>
 <body>
   <header>
-    <div class="wide hero">
+    <div class="wide hero front">
       <div>
         <h1>More for your ITFlow, one line away</h1>
         <p>Free modules for the ITFlow you host yourself. Try each one live, then paste one line to install it.</p>
-        <p class="actions"><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/wallboard/screen.php">Open the demo</a> <span>No sign-up. Made-up tickets, really moving.</span></p>
       </div>
-      <figure class="tv"><video src="img/wallboard.mp4" poster="img/wallboard.jpg" autoplay muted loop playsinline aria-label="The wallboard with six counters, the next deadlines, open tickets per technician and the latest tickets"></video><button type="button" class="pause">Pause</button></figure>
+      <div class="newest"><figure class="tv"><video src="img/wallboard.mp4" poster="img/wallboard.jpg" autoplay muted loop playsinline aria-label="The wallboard with six counters, the next deadlines, open tickets per technician and the latest tickets"></video><button type="button" class="pause">Pause</button></figure><p>Newest: <a href="wallboard/">Wallboard</a></p></div>
     </div>
   </header>
   <main class="wide">
-    
-
-    <article id="wallboard">
-      <h2>Wallboard</h2>
-      <p class="lead">Put your service desk on the office TV. One look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it.</p>
-      <ul class="features">
-        <li><h3>What&#039;s due next</h3><p>The twelve nearest deadlines, with the time left in plain words. Amber in the last half hour, red once it&#039;s late.</p></li>
-        <li><h3>Who has what</h3><p>Open tickets for each technician, and how many of them are overdue.</p></li>
-        <li><h3>Things move</h3><p>New tickets slide in, resolved ones leave in green, numbers count along. Choose off, calm or lively.</p></li>
-        <li><h3>A link for every TV</h3><p>Opens without signing in. Pick what each screen shows, and switch a link off whenever you like.</p></li>
-        <li><h3>Only where you allow it</h3><p>TV links open from the IP addresses you list and nowhere else. Client names stay hidden until you turn them on.</p></li>
-        <li><h3>Numbers you can trust</h3><p>It counts the same way as ITFlow&#039;s own ticket list, so the two always match.</p></li>
+    <div class="categories">
+    <section class="category" id="support" style="--n: 1">
+      <h2>Support</h2>
+      <p>Tickets, projects and the service desk.</p>
+      <ul class="cards">
+        <li class="card" id="wallboard" data-words="wallboard open tickets on a big screen put your service desk on the office tv. one look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it. what&#039;s due next who has what things move a link for every tv only where you allow it numbers you can trust"><img src="img/wallboard.png" alt="" loading="lazy"><h3><a href="wallboard/">Wallboard</a></h3><p>Open tickets on a big screen</p></li>
       </ul>
-      <div class="install">
-        <pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install wallboard</code></pre>
-        <button type="button" class="copy" hidden>Copy</button>
-      </div>
-      <p class="meta">Version 1.1.1, for ITFlow 26.12.12 or later. Adds one menu item and three tables of its own. ITFlow's own files stay untouched.</p>
-      <p class="actions"><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/wallboard/screen.php">Open the demo</a> <a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/wallboard">Read the source</a></p>
-      <figure class="shot"><a href="img/wallboard-settings.png"><img src="img/wallboard-settings.png" alt="See it larger" loading="lazy"></a><figcaption>Every setting on one page: TV links, allowed addresses and your own view. Click it to see it larger.</figcaption></figure>
-      <section class="comments" data-issue="1">
-        <h3>Requests and comments</h3>
-        <p>Something you'd change? <a href="https://github.com/MydsiIversen/itflow-modules/issues/1#new_comment_field">Say so on GitHub</a></p>
-      </section>
-    </article>
-
-    <aside>
+    </section>
+    <aside style="--n: 3">
       <h2>What's missing in your ITFlow?</h2>
       <p>Tell me, and it might be the next module. <a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Ask for a module</a></p>
     </aside>
-
-    <section class="know">
+    </div>
+    <p class="nothing" hidden>Nothing like that here yet.</p>
+    <section class="know" id="know">
       <h2>Before you install</h2>
       <dl>
         <div><dt>Where do I paste it?</dt>
@@ -66,7 +48,7 @@
         <div><dt>Do ITFlow's updates remove it?</dt>
         <dd>No, modules stay. Fixes are different: they change ITFlow's own files, so an update takes them out. The installer gives you a line for cron that puts them back.</dd></div>
         <div><dt>How do I update or remove one?</dt>
-        <dd><code>sudo -u www-data php scripts/custom/modules.php update</code>, or <code>remove wallboard</code>. After restoring an ITFlow backup, run <code>restore</code>.</dd></div>
+        <dd><code>sudo -u www-data php scripts/custom/modules.php update</code>, or <code>remove</code> and its name. After restoring an ITFlow backup, run <code>restore</code>.</dd></div>
       </dl>
     </section>
   </main>
