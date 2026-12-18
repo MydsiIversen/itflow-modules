@@ -55,12 +55,14 @@ if (list) {
     const order = document.getElementById('sort');
     const links = [...document.querySelectorAll('.categories a')];
     let by = 'updated';
+    // From the search box on another page
+    search.value = new URLSearchParams(location.search).get('q') || '';
 
     const show = () => {
         // An address from before modules had pages of their own, like #wallboard
-        const old = rows.find((row) => '#' + row.id === location.hash);
+        const old = location.hash === '#know' ? 'help' : (rows.find((row) => '#' + row.id === location.hash) || {}).id;
         if (old) {
-            location.replace(old.id + '/');
+            location.replace(old + '/');
             return;
         }
         const category = links.some((link) => link.hash === location.hash) ? location.hash.slice(1) : 'all';
@@ -81,7 +83,7 @@ if (list) {
         list.append(...rows.sort(compare));
         document.querySelector('.nothing').hidden = rows.some((row) => !row.hidden);
     };
-    search.closest('label').hidden = false;
+    search.form.addEventListener('submit', (event) => event.preventDefault());
     order.hidden = false;
     search.addEventListener('input', show);
     addEventListener('hashchange', show);

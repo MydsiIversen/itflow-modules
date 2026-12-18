@@ -1,0 +1,24 @@
+  <main class="wide narrow">
+    <h1>Help</h1>
+    <h2>Installing</h2>
+    <p>Run the line on a module's page on your server, in ITFlow's folder:</p>
+    <pre class="code">cd /var/www/itflow.example.com
+curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install &lt;name&gt;</pre>
+    <p><code>www-data</code> owns ITFlow's files on most servers. If it's another user on yours, the command tells you which. You can also download <code>modules.php</code>, read it, and run it from a file.</p>
+    <h2>Commands</h2>
+    <p>The installer keeps itself in ITFlow, so from then on: <code>sudo -u www-data php scripts/custom/modules.php</code> and one of these.</p>
+    <table>
+      <tr><th><code>list</code></th><td>What there is, and what you have installed</td></tr>
+      <tr><th><code>update</code></th><td>The newest versions, and anything missing is put back</td></tr>
+      <tr><th><code>remove &lt;name&gt;</code></th><td>Takes a module out and keeps its data. Add <code>--delete-data</code> to delete that too</td></tr>
+      <tr><th><code>restore</code></th><td>After restoring an ITFlow backup, which holds a module's data but not its files</td></tr>
+      <tr><th><code>fixes</code></th><td>Puts back fixes that an ITFlow update took out</td></tr>
+    </table>
+    <h2>Safety</h2>
+    <p>A module can only write to its own folder, its own tables and the menus, and the installer enforces it. Packages are signed, a changed one is refused, and an install that fails is undone. A module does run inside ITFlow, with the access of whoever opens it, so read the source first. It's short.</p>
+    <p>Nothing calls home. GitHub counts how often a version is downloaded, and that is the number shown here.</p>
+    <h2>ITFlow's own updates</h2>
+    <p>Modules stay. Fixes are different: they change ITFlow's own files, so an update takes them out. Installing one gives you a line for cron that puts it back, until ITFlow has the fix itself.</p>
+    <h2>Problems and ideas</h2>
+    <p>Write in the discussion on the module's page, or <a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">ask for a new module</a>. Please don't ask the ITFlow project about these.</p>
+  </main>

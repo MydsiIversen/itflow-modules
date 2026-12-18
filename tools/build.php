@@ -29,7 +29,7 @@ function readInfo(string $folder, string $file): array
     }
     preg_match(VERSION, $info['version']) || stop("$slug: version has to look like 1.0.0");
     // Its page is a folder of the site, next to these
-    !in_array($slug, ['img', 'font', 'packages'], true) || stop("$slug is a folder of the site already");
+    !in_array($slug, ['img', 'help', 'packages'], true) || stop("$slug is a folder of the site already");
     preg_match('/^\d{4}-\d\d-\d\d$/', $info['added'] ?? '') || stop("$slug: added is the day it came, like 2026-12-18");
     !empty($info['changes'][$info['version']]) || stop("$slug: changes has to say what is new in {$info['version']}");
     foreach ($info['changes'] as $version => $change) {
@@ -166,10 +166,9 @@ foreach (array_keys($packages) as $slug) {
     @mkdir("$out/$slug", 0755, true);
     file_put_contents("$out/$slug/index.html", modulePage($slug, $packages));
 }
-@mkdir("$out/font", 0755, true);
-foreach (glob('tools/font/*') as $file) {
-    copy($file, "$out/font/" . basename($file));
-}
+@mkdir("$out/help", 0755, true);
+file_put_contents("$out/help/index.html", helpPage('img/' . array_key_first($packages) . '.png'));
+copy('tools/mark.svg', "$out/mark.svg");
 copy('tools/page.css', "$out/page.css");
 copy('tools/page.js', "$out/page.js");
 touch("$out/.nojekyll");
