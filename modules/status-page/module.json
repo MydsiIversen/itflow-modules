@@ -1,0 +1,75 @@
+{
+    "name": "Status page",
+    "version": "1.0.0",
+    "category": "support",
+    "added": "2026-12-18",
+    "summary": "Tell clients what's down before they call",
+    "description": "A public page that says what works and what doesn't. When email is slow, clients read that you know, instead of opening forty tickets.",
+    "features": [
+        {
+            "title": "One link for everyone",
+            "text": "Clients open it without signing in. It refreshes by itself and works on a phone."
+        },
+        {
+            "title": "A problem in half a minute",
+            "text": "Say what's wrong, how bad it is and which services it hits. Add news as you find out more, then press Solved."
+        },
+        {
+            "title": "Planned work",
+            "text": "Announce maintenance with a start and an end. It moves to Right now and away again by itself."
+        },
+        {
+            "title": "The last 90 days",
+            "text": "A small bar for each day and each service shows how it has been going."
+        },
+        {
+            "title": "Only what you write",
+            "text": "No client names, no tickets, no names of technicians. The page stays closed until an admin switches it on."
+        }
+    ],
+    "steps": [
+        "Open Status page in ITFlow's menu and add your services, like Email, Backup and Phones.",
+        "Press Preview to see what clients would see.",
+        "Switch the page on and share the link, for instance in your email signature.",
+        "When something breaks, fill in Something is wrong. Everyone who may work on tickets can do that."
+    ],
+    "questions": [
+        {
+            "question": "Does it check my services by itself?",
+            "answer": "No. You write what's going on. That way clients read something a person has looked at."
+        },
+        {
+            "question": "What if my ITFlow server is the one that's down?",
+            "answer": "Then this page is down too, because it runs there. For that case you need a status page somewhere else."
+        },
+        {
+            "question": "Can I have a page for each client?",
+            "answer": "Not yet. There's one page for everyone."
+        }
+    ],
+    "changes": {
+        "1.0.0": {
+            "date": "2026-12-18",
+            "text": "The first version."
+        }
+    },
+    "itflow_min": "26.12.12",
+    "demo": "/agent/custom/status-page/",
+    "where": "It is in the agent menu, with all its settings.",
+    "screenshot_alt": "The public status page with one problem going on and a bar for each of the last 90 days",
+    "links": [
+        {
+            "name": "Status page",
+            "description": "Tell clients what works and what doesn't",
+            "uri": "/agent/custom/status-page/",
+            "icon": "signal",
+            "menu": "agent"
+        }
+    ],
+    "images": [
+        {
+            "file": "manage.png",
+            "caption": "Where you report a problem, add news and choose what is on the page."
+        }
+    ]
+}

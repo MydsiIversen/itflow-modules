@@ -1,0 +1,61 @@
+{
+    "name": "On call",
+    "version": "1.0.0",
+    "category": "support",
+    "added": "2026-12-18",
+    "summary": "Who has the phone this week, and who's next",
+    "description": "Your technicians take turns being on call. Everyone sees who has the phone right now, when it's their own turn, and who took over tonight.",
+    "features": [
+        {
+            "title": "On call now",
+            "text": "One name at the top, until when, and their phone number to tap."
+        },
+        {
+            "title": "Turns that run by themselves",
+            "text": "Put people in order and say how long a turn is: a day, a week, two or four. The plan for the coming weeks is there at once."
+        },
+        {
+            "title": "Take over some hours",
+            "text": "Somebody ill, a concert, a swapped weekend? Fill in who and when. The usual turns carry on afterwards."
+        },
+        {
+            "title": "People who leave",
+            "text": "Switch off somebody's ITFlow account and they stop getting turns."
+        }
+    ],
+    "steps": [
+        "Open On call in ITFlow's menu.",
+        "Add the people who take turns, in the order they follow each other.",
+        "Choose how long a turn lasts and when the phone is handed over.",
+        "Anyone who works on tickets can take over hours from then on."
+    ],
+    "questions": [
+        {
+            "question": "Does it send alerts or forward calls?",
+            "answer": "No. It shows who's on call. Nothing is sent and your phone system isn't touched."
+        },
+        {
+            "question": "What happens when I change the order?",
+            "answer": "The turns are worked out again from the first day, so the person on call now can change too. Hours somebody took over stay as they are."
+        }
+    ],
+    "changes": {
+        "1.0.0": {
+            "date": "2026-12-18",
+            "text": "The first version."
+        }
+    },
+    "itflow_min": "26.12.12",
+    "demo": "/agent/custom/on-call/",
+    "where": "It is in the agent menu, with all its settings.",
+    "screenshot_alt": "The on-call page with who is on now, the coming turns and a form to take over hours",
+    "links": [
+        {
+            "name": "On call",
+            "description": "Who has the phone, and who is next",
+            "uri": "/agent/custom/on-call/",
+            "icon": "phone-alt",
+            "menu": "agent"
+        }
+    ]
+}

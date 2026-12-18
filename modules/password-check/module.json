@@ -1,0 +1,69 @@
+{
+    "name": "Password check",
+    "version": "1.0.0",
+    "category": "admin",
+    "added": "2026-12-18",
+    "summary": "Finds saved passwords that have leaked",
+    "description": "Checks the passwords you keep in ITFlow against known data leaks. You get a list of the ones to change, and no password ever leaves your server.",
+    "features": [
+        {
+            "title": "Leaked ones first",
+            "text": "Shows how often each password turned up in leaks, the worst at the top, with a link to the credential."
+        },
+        {
+            "title": "Short ones too",
+            "text": "Anything with fewer than 12 characters is on the list as well."
+        },
+        {
+            "title": "Nothing is given away",
+            "text": "Only the first 5 characters of a fingerprint are sent. Your server does the matching itself."
+        },
+        {
+            "title": "Nothing is kept",
+            "text": "The list is made when you press the button and gone when you leave. There's no stored overview of weak passwords to steal."
+        },
+        {
+            "title": "Free",
+            "text": "It uses Have I Been Pwned's password list, which needs no account and no key."
+        }
+    ],
+    "steps": [
+        "Open Password check in ITFlow's menu.",
+        "Pick a client, or leave it on all of them.",
+        "Press Check. A thousand passwords usually take less than a minute.",
+        "Change the leaked ones, at the place itself and in ITFlow."
+    ],
+    "questions": [
+        {
+            "question": "What exactly is sent?",
+            "answer": "The first 5 of the 40 characters of a password's SHA-1 fingerprint. Hundreds of leaked passwords share those 5, so nobody can tell which one you have, or whether yours is among them."
+        },
+        {
+            "question": "Who can run it?",
+            "answer": "Anyone who may see credentials in ITFlow, for the clients they may see. The audit log notes each run."
+        },
+        {
+            "question": "Does it find the same password used twice?",
+            "answer": "ITFlow does that itself: open Credentials and choose Reused password."
+        }
+    ],
+    "changes": {
+        "1.0.0": {
+            "date": "2026-12-18",
+            "text": "The first version."
+        }
+    },
+    "itflow_min": "26.12.12",
+    "demo": "/agent/custom/password-check/",
+    "where": "It is in the agent menu.",
+    "screenshot_alt": "A list of saved passwords that have leaked or are short, without showing any password",
+    "links": [
+        {
+            "name": "Password check",
+            "description": "Saved passwords that have leaked or are short",
+            "uri": "/agent/custom/password-check/",
+            "icon": "shield-alt",
+            "menu": "agent"
+        }
+    ]
+}

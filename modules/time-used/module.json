@@ -1,0 +1,74 @@
+{
+    "name": "Time used",
+    "version": "1.0.0",
+    "category": "portal",
+    "added": "2026-12-18",
+    "summary": "Clients see the hours you spent on their tickets",
+    "description": "Adds a page to the client portal with the hours you worked, month by month and ticket by ticket. You choose which clients get it.",
+    "features": [
+        {
+            "title": "Month by month",
+            "text": "Twelve months next to each other, and the tickets behind the one they pick."
+        },
+        {
+            "title": "You choose who sees it",
+            "text": "No client sees anything until you tick them."
+        },
+        {
+            "title": "Each contact their own",
+            "text": "Somebody who only sees their own tickets in the portal only sees the hours on those."
+        },
+        {
+            "title": "Names if you want",
+            "text": "Who did the work stays hidden unless you switch it on. You can also leave out tickets that aren't billable."
+        },
+        {
+            "title": "An overview for you",
+            "text": "This month and last month for every client, on one page in ITFlow."
+        }
+    ],
+    "steps": [
+        "Open Time used in ITFlow's menu.",
+        "Tick the clients who may see their hours, and press Save.",
+        "They find Time used in their portal's menu."
+    ],
+    "questions": [
+        {
+            "question": "Which time is counted?",
+            "answer": "The time logged on ticket replies and notes, in the month it was logged. The notes themselves aren't shown here."
+        },
+        {
+            "question": "What do the other clients see?",
+            "answer": "ITFlow's portal has one menu for everybody. So as soon as one client is ticked, the others have the menu item too. If they open it, it says their hours aren't shown."
+        },
+        {
+            "question": "Does it show what's left of a contract?",
+            "answer": "No. ITFlow shows that itself, under Contracts in the portal."
+        }
+    ],
+    "changes": {
+        "1.0.0": {
+            "date": "2026-12-18",
+            "text": "The first version."
+        }
+    },
+    "itflow_min": "26.12.12",
+    "demo": "/agent/custom/time-used/",
+    "where": "It is in the agent menu. Clients see nothing until you tick them there.",
+    "screenshot_alt": "A client's hours in the portal, month by month with the tickets of one month",
+    "links": [
+        {
+            "name": "Time used",
+            "description": "Hours for each client, and who sees them in the portal",
+            "uri": "/agent/custom/time-used/",
+            "icon": "clock",
+            "menu": "agent"
+        }
+    ],
+    "images": [
+        {
+            "file": "choose.png",
+            "caption": "Hours for every client, and a tick for who sees them in the portal."
+        }
+    ]
+}
