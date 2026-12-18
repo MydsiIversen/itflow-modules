@@ -2,6 +2,8 @@
     "name": "Wallboard",
     "issue": 1,
     "version": "1.1.1",
+    "category": "support",
+    "added": "2026-12-18",
     "summary": "Open tickets on a big screen",
     "description": "Put your service desk on the office TV. One look tells everyone what's waiting, what's late and who's on it.",
     "features": [
@@ -30,6 +32,36 @@
             "text": "It counts the same way as ITFlow's own ticket list, so the two always match."
         }
     ],
+    "steps": [
+        "Open Tools > Wallboard in ITFlow. That's the start page, with every setting.",
+        "Press Open the wallboard to see it on your own screen, then Full screen.",
+        "For a TV, add your office's IP address under Allowed addresses. Then make a TV link and open it on the TV.",
+        "Opened the TV first? It's refused, and the start page offers to allow that address with one click."
+    ],
+    "questions": [
+        {
+            "question": "Who can see what?",
+            "answer": "Signed in, you see the clients you may see in ITFlow. A TV link shows tickets from every client, so it needs an allowed address and hides names and subjects at first. Only admins make TV links."
+        },
+        {
+            "question": "How fresh is it?",
+            "answer": "It looks at ITFlow every 10 seconds. If ITFlow can't be reached, the board says so, and from when the numbers are."
+        },
+        {
+            "question": "Does it work behind a proxy?",
+            "answer": "Yes, when ITFlow knows about the proxy. If it doesn't, TV links stay closed and the start page tells you what to set."
+        },
+        {
+            "question": "Which TVs does it work on?",
+            "answer": "Any with a current web browser, or with a small computer or stick behind it. The browser needs no keyboard once the link is open."
+        }
+    ],
+    "changes": {
+        "1.1.1": "The time left is in words, like 18 minutes or 3 days.",
+        "1.1.0": "A start page with every setting, animations, TV links and allowed addresses.",
+        "1.0.1": "Opens in an ITFlow where no ticket is assigned yet.",
+        "1.0.0": "The first version."
+    },
     "images": [
         {
             "file": "settings.png",

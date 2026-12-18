@@ -50,6 +50,9 @@ function put(string $file, string $text): void
 {
     @mkdir(dirname($file), 0755, true);
     file_put_contents($file, $text);
+    if (basename($file) === 'module.json') {
+        file_put_contents(dirname($file) . '/screenshot.png', 'a picture');
+    }
 }
 
 function build(): void
@@ -62,7 +65,7 @@ function build(): void
 function info(string $version, array $more = []): string
 {
     return json_encode($more + ['name' => 'Notes', 'summary' => 'Test', 'description' => 'Test', 'version' => $version, 'itflow_min' => '26.1.0', 'demo' => '/agent/custom/test-notes/',
-        'features' => array_fill(0, 3, ['title' => 'Point', 'text' => 'Explained']),
+        'features' => array_fill(0, 3, ['title' => 'Point', 'text' => 'Explained']), 'category' => 'support', 'added' => '2026-01-01', 'steps' => ['Open it'], 'changes' => [$version => 'Test'],
         'links' => [['name' => 'Notes', 'uri' => '/agent/custom/test-notes/', 'icon' => 'book', 'menu' => 'agent']]]);
 }
 

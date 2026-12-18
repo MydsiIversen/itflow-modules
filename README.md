@@ -45,11 +45,12 @@ A fix is a patch to ITFlow's own files, for the ITFlow versions it was tested on
 
 ```
 modules/<name>/
-    module.json        name, version, summary, description, features (three to six points that explain it),
-                       itflow_min, menu links, and demo: the page the demo link opens
+    module.json        name, version, category, added (its first day), itflow_min, menu links, demo (the page
+                       the demo link opens) and what its page says: summary, description, features (three to
+                       six points), steps (once it is installed), changes (by version), maybe questions and images
     agent/             becomes agent/custom/<name>/   (also admin/, client/, guest/)
     sql/1.0.0.sql      its tables, if any; later versions get a file each with one statement
-    screenshot.png     and, if you have one, a short recording: preview.mp4 with its first frame, preview.jpg
+    screenshot.png     16 by 9, for its card - and, if you have one, a short recording: preview.mp4 with its first frame, preview.jpg
     test.php           more to check than that its demo page opens, if any
 ```
 
