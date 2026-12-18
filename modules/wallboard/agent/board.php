@@ -55,7 +55,7 @@ $wallboard_agents = mysqli_query($mysqli, "SELECT user_name, COUNT(*) AS open_ti
     ORDER BY open_tickets DESC, user_name ASC
     LIMIT 10");
 $wallboard_agents = mysqli_fetch_all($wallboard_agents, MYSQLI_ASSOC);
-$wallboard_most = max(1, ...array_map('intval', array_column($wallboard_agents, 'open_tickets')));
+$wallboard_most = max([1, ...array_map('intval', array_column($wallboard_agents, 'open_tickets'))]);
 
 ?>
 <ul class="counters">

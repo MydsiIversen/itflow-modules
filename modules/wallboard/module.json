@@ -1,6 +1,6 @@
 {
     "name": "Wallboard",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "summary": "Open tickets on a big screen",
     "description": "A full-screen page for the office TV: how many tickets are open, unassigned, waiting for a reply from you, overdue or booked for today, the most urgent ones by due time, and how many each technician has. Updates itself every 30 seconds and counts the same way as ITFlow's own ticket list. Read-only.",
     "itflow_min": "26.12.12",
