@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Modules for ITFlow</title>
+    <meta name="description" content="Free modules and fixes for ITFlow, installed with one command.">
+    <link rel="stylesheet" href="page.css">
+</head>
+<body>
+    <header>
+      <h1>Modules for ITFlow</h1>
+      <p>Free add-ons for the ITFlow you host yourself. Go to your ITFlow folder, run one command, and it's there.</p>
+    </header>
+    <main>
+      <h2>Modules and fixes</h2>
+
+      <article id="wallboard">
+        <h3>Wallboard <span class="version">1.0.0</span></h3>
+        <p>A full-screen page for the office TV: how many tickets are open, unassigned, waiting for a reply from you, overdue or booked for today, the most urgent ones by due time, and how many each technician has. Updates itself every 30 seconds and counts the same way as ITFlow&#039;s own ticket list. Read-only.</p>
+        <a href="img/wallboard.png"><img src="img/wallboard.png" alt="The wallboard with six counters, a list of urgent tickets and open tickets per technician" loading="lazy"></a>
+        <pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install wallboard</code></pre>
+        <p class="meta">ITFlow 26.12.12 and later. <a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/wallboard">Source</a></p>
+      </article>
+
+      <h2>Good to know</h2>
+      <dl>
+        <dt>Where do I run it?</dt>
+        <dd>On the server, in ITFlow's folder: <code>cd /var/www/itflow.example.com</code>. <code>www-data</code> is the user that owns ITFlow's files on most servers. If yours is another, the command tells you.</dd>
+        <dt>Is it safe for my ITFlow?</dt>
+        <dd>A module can only write to its own folder, its own tables and the menus, and the installer enforces that. If a step fails, it is undone. Every package is signed, and one that was changed on the way is refused. A module still runs inside ITFlow, with the access of whoever opens it, so read the source before you install it. It's short.</dd>
+        <dt>What about ITFlow's updates?</dt>
+        <dd>Modules stay. A <em>fix</em> changes ITFlow's own files, so an update takes it out; the installer shows a line for cron that puts it back, until ITFlow has the fix itself.</dd>
+        <dt>And backups?</dt>
+        <dd>ITFlow's backup holds a module's data, not its files. After restoring one, run <code>restore</code>.</dd>
+        <dt>Something is wrong, or missing</dt>
+        <dd><a href="https://github.com/MydsiIversen/itflow-modules/issues">Open an issue</a>. Please don't ask the ITFlow project about these.</dd>
+      </dl>
+
+      <h2>After the first one</h2>
+      <p>The installer keeps itself in ITFlow, so it's shorter from then on:</p>
+      <pre><code>sudo -u www-data php scripts/custom/modules.php list
+sudo -u www-data php scripts/custom/modules.php update
+sudo -u www-data php scripts/custom/modules.php remove wallboard</code></pre>
+    </main>
+    <footer>
+      <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project. <a href="https://github.com/MydsiIversen/itflow-modules">Source</a>, AGPL-3.0.</p>
+    </footer>
+</body>
+</html>
