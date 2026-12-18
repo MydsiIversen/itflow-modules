@@ -83,5 +83,11 @@
             "icon": "file-invoice",
             "menu": "agent"
         }
+    ],
+    "images": [
+        {
+            "file": "list.png",
+            "caption": "Every invoice, whether its e-invoice is ready, and what's missing if it isn't."
+        }
     ]
 }
