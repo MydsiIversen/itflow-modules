@@ -4,34 +4,32 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
-    <title>Wallboard for ITFlow</title>
+    <title>Wallboard - ITFlow Modules</title>
     <meta name="description" content="Put your service desk on the office TV. One look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it.">
-    <meta property="og:title" content="Wallboard for ITFlow">
+    <meta property="og:title" content="Wallboard - ITFlow Modules">
     <meta property="og:description" content="Put your service desk on the office TV. One look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it.">
     <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/img/wallboard.png">
-    <meta name="twitter:card" content="summary_large_image">
-    <link rel="preload" href="../font/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="icon" href="../img/wallboard.svg" type="image/svg+xml">
+    <link rel="icon" href="../mark.svg" type="image/svg+xml">
     <link rel="stylesheet" href="../page.css">
 </head>
 <body>
-  <header>
-    <div class="wide"><p class="back"><a href="../">All modules</a> / <a href="../#support">Support</a></p></div>
-    <div class="wide title">
-      <img src="../img/wallboard.svg" alt="" width="72" height="72">
-      <div><h1>Wallboard <span class="version">1.1.1</span></h1>
-        <p>Your service desk on the office TV</p></div>
-      <a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/wallboard/screen.php">Open the demo</a>
+  <header class="bar">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">ITFlow Modules</a>
+      <nav aria-label="Site"><a href="../" class="on">Modules</a><a href="../help/">Help</a><a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Request a module</a><a href="https://github.com/MydsiIversen/itflow-modules">GitHub</a></nav>
+      <form class="search" action="../" role="search"><input type="search" name="q" id="search" placeholder="Search modules" aria-label="Search modules" autocomplete="off"></form>
     </div>
   </header>
   <main class="wide">
-    <nav class="tabs" id="tabs"><a href="#overview">Overview</a><a href="#updates">Updates <span>4</span></a><a href="#discussion">Discussion <span data-stat="comments" data-of="wallboard"></span></a></nav>
+    <p class="back"><a href="../">Modules</a> / <a href="../#support">Support</a></p>
+    <div class="title"><img src="../img/wallboard.svg" alt="" width="44" height="44"><div><h1>Wallboard <span class="version">1.1.1</span></h1><p>Your service desk on the office TV</p></div><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/wallboard/screen.php">Open the demo</a></div>
+    <nav class="tabs" id="tabs" aria-label="Wallboard"><a href="#overview">Overview</a><a href="#updates">Updates <span>4</span></a><a href="#discussion">Discussion <span data-stat="comments" data-of="wallboard"></span></a></nav>
     <div class="sides turned">
       <div>
         <section id="overview" class="tab">
           <h2 id="install">Install</h2>
           <div class="install"><pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install wallboard</code></pre><button type="button" class="copy" hidden>Copy</button></div>
-          <p class="small">On your server, in ITFlow's folder. First time? <a href="../#know">Read this first</a>.</p>
+          <p class="small">On your server, in ITFlow's folder. First time? <a href="../help/">See how</a>.</p>
           <p class="lead">Put your service desk on the office TV. One look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it.</p>
           <figure class="tv"><video src="../img/wallboard.mp4" poster="../img/wallboard.jpg" autoplay muted loop playsinline aria-label="The wallboard with six counters, the next deadlines, open tickets per technician and the latest tickets"></video><button type="button" class="pause">Pause</button></figure>
           <ul class="features">
@@ -75,13 +73,15 @@
         </section>
       </div>
       <aside>
-        <h2>Information</h2>
-        <dl class="facts"><div><dt>Author</dt><dd><a href="https://github.com/MydsiIversen">Mads Iversen</a></dd></div><div><dt>Downloads</dt><dd><span data-stat="downloads" data-of="wallboard">Not counted yet</span></dd></div><div><dt>Likes</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/issues/1" data-stat="likes" data-of="wallboard">Be the first</a></dd></div><div><dt>First release</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Last update</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Category</dt><dd><a href="../#support">Support</a></dd></div><div><dt>Needs</dt><dd>ITFlow 26.12.12 or later</dd></div><div><dt>Adds</dt><dd>One menu item and three tables of its own. ITFlow&#039;s own files stay untouched.</dd></div><div><dt>Price</dt><dd>Free, AGPL-3.0</dd></div><div><dt>Source</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/wallboard">On GitHub</a></dd></div></dl>
+        <dl class="facts"><div><dt>Author</dt><dd><a href="https://github.com/MydsiIversen">Mads Iversen</a></dd></div><div><dt>Downloads</dt><dd><span data-stat="downloads" data-of="wallboard">Not counted yet</span></dd></div><div><dt>Likes</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/issues/1" data-stat="likes" data-of="wallboard">Be the first</a></dd></div><div><dt>First release</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Last update</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Category</dt><dd><a href="../#support">Support</a></dd></div><div><dt>Needs</dt><dd>ITFlow 26.12.12 or later</dd></div><div><dt>Adds</dt><dd>One menu item, three tables</dd></div><div><dt>Price</dt><dd>Free, AGPL-3.0</dd></div><div><dt>Source</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/wallboard">On GitHub</a></dd></div></dl>
       </aside>
     </div>
   </main>
-  <footer class="wide">
-    <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project, so please <a href="https://github.com/MydsiIversen/itflow-modules/issues">report problems here</a>, not to them. <a href="https://github.com/MydsiIversen/itflow-modules">Source</a>, AGPL-3.0.</p>
+  <footer>
+    <div class="wide">
+      <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Independent, not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project.</p>
+      <p><a href="https://github.com/MydsiIversen/itflow-modules">Source</a> <a href="https://github.com/MydsiIversen/itflow-modules/issues">Report a problem</a> <a href="https://github.com/MydsiIversen/itflow-modules/blob/main/LICENSE">AGPL-3.0</a></p>
+    </div>
   </footer>
   <script src="../page.js" defer></script>
 </body>
