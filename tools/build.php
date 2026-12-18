@@ -10,6 +10,8 @@ chdir(dirname(__DIR__));
 $key = openssl_pkey_get_private((string) @file_get_contents($argv[1] ?? '')) ?: stop('Give the signing key: php tools/build.php <key.pem>');
 $out = rtrim($argv[2] ?? 'docs', '/');
 const AREAS = ['agent', 'admin', 'client', 'guest'];
+const DEMO = 'https://itflow-demo.fjordflow.net/see/?to=';
+const REPO = 'https://github.com/MydsiIversen/itflow-modules';
 const VERSION = '/^\d+\.\d+\.\d+$/';
 
 function stop(string $why): never
@@ -83,6 +85,8 @@ foreach (glob('modules/*', GLOB_ONLYDIR) as $folder) {
         preg_match("#^/(agent|admin|client|guest)/custom/$slug/#", $link['uri']) || stop("$slug: a menu link has to go to its own pages");
         in_array($link['menu'], ['agent', 'top', 'portal', 'admin', 'reports'], true) || stop("$slug: no menu called {$link['menu']}");
     }
+    // The demo has every module; its link signs a visitor in and opens this page
+    preg_match("#^/(agent|admin)/custom/$slug/[A-Za-z0-9_./-]*$#", $info['demo'] ?? '') || stop("$slug: demo has to be the page the demo link opens, like /agent/custom/$slug/");
     $packages[$slug] = [$info, ['slug' => $slug, 'kind' => 'module', 'version' => $info['version'], 'files' => $files, 'sql' => (object) $sql, 'links' => $info['links'] ?? []], "$folder/screenshot.png"];
 }
 foreach (glob('fixes/*', GLOB_ONLYDIR) as $folder) {
@@ -142,6 +146,7 @@ if ($index != $before) {
 
 file_put_contents("$out/index.html", strtr(file_get_contents('tools/page.html'), ['{{cards}}' => $cards]));
 copy('tools/page.css', "$out/page.css");
+copy('tools/page.js', "$out/page.js");
 touch("$out/.nojekyll");
 echo count($packages) . " package(s), serial {$index['serial']}\n";
 
@@ -153,7 +158,12 @@ function card(string $slug, array $info, string $kind, bool $screenshot): string
         . "        <h3>{$e($info['name'])} <span class=\"version\">{$e($info['version'])}</span>" . ($kind === 'fix' ? ' <span class="kind">Fix</span>' : '') . "</h3>\n"
         . "        <p>{$e($info['description'])}</p>\n"
         . ($screenshot ? "        <a href=\"img/$slug.png\"><img src=\"img/$slug.png\" alt=\"{$e($info['screenshot_alt'] ?? $info['name'])}\" loading=\"lazy\"></a>\n" : '')
+        . (empty($info['demo']) ? '' : "        <p><a class=\"button\" href=\"" . $e(DEMO . $info['demo']) . "\">Open the demo</a> <span class=\"meta\">No sign-up. Made-up data, fresh every night.</span></p>\n")
         . "        <pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install $slug</code></pre>\n"
-        . "        <p class=\"meta\">$fits. <a href=\"https://github.com/MydsiIversen/itflow-modules/tree/main/" . ($kind === 'fix' ? 'fixes' : 'modules') . "/$slug\">Source</a></p>\n"
+        . "        <p class=\"meta\">$fits. <a href=\"" . REPO . "/tree/main/" . ($kind === 'fix' ? 'fixes' : 'modules') . "/$slug\">Source</a></p>\n"
+        . (empty($info['issue']) ? '' : "        <section class=\"comments\" data-issue=\"" . intval($info['issue']) . "\">\n"
+            . "          <h4>Requests and comments</h4>\n"
+            . "          <p><a href=\"" . REPO . '/issues/' . intval($info['issue']) . "#new_comment_field\">Add yours on GitHub</a></p>\n"
+            . "        </section>\n")
         . "      </article>\n";
 }

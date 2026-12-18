@@ -2,6 +2,8 @@
 
 Free add-ons and fixes for a self-hosted [ITFlow](https://github.com/itflow-org/itflow), installed with one command. See what there is on **https://mydsiiversen.github.io/itflow-modules/**.
 
+Every module has a live demo there, and a place to ask for changes to it.
+
 Unofficial: not made or endorsed by the ITFlow project. Please report problems [here](https://github.com/MydsiIversen/itflow-modules/issues), not to them.
 
 ## Install one
@@ -43,7 +45,8 @@ A fix is a patch to ITFlow's own files, for the ITFlow versions it was tested on
 
 ```
 modules/<name>/
-    module.json        name, version, summary, description, itflow_min, menu links
+    module.json        name, version, summary, description, itflow_min, menu links, and demo:
+                       the page the demo link opens
     agent/             becomes agent/custom/<name>/   (also admin/, client/, guest/)
     sql/1.0.0.sql      its tables, if any; later versions get a file each with one statement
     screenshot.png
@@ -51,7 +54,7 @@ modules/<name>/
 
 `modules/wallboard` is a small one to start from. ITFlow's own [CONTRIBUTING.md](https://github.com/itflow-org/itflow/blob/master/CONTRIBUTING.md) has the security rules; they apply to modules too.
 
-Tests: `php tests/run.php /path/to/a/throwaway-itflow`, as the user that owns it.
+Tests, in a throwaway ITFlow and as the user that owns it: `tests/run.php` for the installer, `tests/pages.php` opens every module's page with nothing in ITFlow.
 
 ## License
 
