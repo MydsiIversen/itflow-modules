@@ -14,7 +14,7 @@ article p { margin: 0 0 1rem; }
 .kind { font-size: .85rem; font-weight: 600; padding: .1rem .5rem; border: 1px solid var(--line); border-radius: 1rem; }
 img { display: block; width: 100%; height: auto; margin: 0 0 1rem; border-radius: .5rem; border: 1px solid var(--line); }
 code { font: .92em/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; background: var(--code); padding: .1em .35em; border-radius: .25rem; }
-pre { margin: 0 0 1rem; padding: .9rem 1rem; background: var(--code); border-radius: .5rem; overflow-x: auto; }
+pre { margin: 0 0 1rem; padding: .9rem 1rem; background: var(--code); border-radius: .5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 pre code { padding: 0; background: none; }
 dt { font-weight: 600; margin-top: 1.1rem; }
 dd { margin: .2rem 0 0; }
