@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Status page - ITFlow Modules</title>
+    <meta name="description" content="A public page that says what works and what doesn&#039;t. When email is slow, clients read that you know, instead of opening forty tickets.">
+    <meta property="og:title" content="Status page - ITFlow Modules">
+    <meta property="og:description" content="A public page that says what works and what doesn&#039;t. When email is slow, clients read that you know, instead of opening forty tickets.">
+    <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/img/status-page.png">
+    <link rel="icon" href="../mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../page-362c5ba2.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">ITFlow Modules</a>
+      <nav aria-label="Site"><a href="../" class="on">Modules</a><a href="../help/">Help</a><a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Request a module</a><a href="https://github.com/MydsiIversen/itflow-modules">GitHub</a></nav>
+      <form class="search" action="../" role="search"><input type="search" name="q" id="search" placeholder="Search modules" aria-label="Search modules" autocomplete="off"></form>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="back"><a href="../">Modules</a> / <a href="../#support">Support</a></p>
+    <div class="title"><img src="../img/status-page.svg" alt="" width="44" height="44"><div><h1>Status page <span class="version">1.0.0</span></h1><p>Tell clients what&#039;s down before they call</p></div><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/status-page/">Open the demo</a></div>
+    <nav class="tabs" id="tabs" aria-label="Status page"><a href="#overview">Overview</a><a href="#updates">Updates <span>1</span></a><a href="#discussion">Discussion <span data-stat="comments" data-of="status-page"></span></a></nav>
+    <div class="sides turned">
+      <div>
+        <section id="overview" class="tab">
+          <h2 id="install">Install</h2>
+          <div class="install"><pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install status-page</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="small">On your server, in ITFlow's folder. First time? <a href="../help/">See how</a>.</p>
+          <p class="lead">A public page that says what works and what doesn&#039;t. When email is slow, clients read that you know, instead of opening forty tickets.</p>
+          <figure class="tv"><img src="../img/status-page.png" alt="The public status page with one problem going on and a bar for each of the last 90 days"></figure>
+          <ul class="features">
+            <li><h3>One link for everyone</h3><p>Clients open it without signing in. It refreshes by itself and works on a phone.</p></li>
+            <li><h3>A problem in half a minute</h3><p>Say what&#039;s wrong, how bad it is and which services it hits. Add news as you find out more, then press Solved.</p></li>
+            <li><h3>Planned work</h3><p>Announce maintenance with a start and an end. It moves to Right now and away again by itself.</p></li>
+            <li><h3>The last 90 days</h3><p>A small bar for each day and each service shows how it has been going.</p></li>
+            <li><h3>Only what you write</h3><p>No client names, no tickets, no names of technicians. The page stays closed until an admin switches it on.</p></li>
+          </ul>
+          <figure class="shot"><a href="../img/status-page-manage.png"><img src="../img/status-page-manage.png" alt="See it larger" loading="lazy"></a><figcaption>Where you report a problem, add news and choose what is on the page. Click it to see it larger.</figcaption></figure>
+          <h2>Once it's installed</h2>
+          <ol class="steps">
+            <li>Open Status page in ITFlow&#039;s menu and add your services, like Email, Backup and Phones.</li>
+            <li>Press Preview to see what clients would see.</li>
+            <li>Switch the page on and share the link, for instance in your email signature.</li>
+            <li>When something breaks, fill in Something is wrong. Everyone who may work on tickets can do that.</li>
+          </ol>
+          <h2>Good to know</h2>
+          <dl class="questions">
+            <div><dt>Does it check my services by itself?</dt><dd>No. You write what&#039;s going on. That way clients read something a person has looked at.</dd></div>
+            <div><dt>What if my ITFlow server is the one that&#039;s down?</dt><dd>Then this page is down too, because it runs there. For that case you need a status page somewhere else.</dd></div>
+            <div><dt>Can I have a page for each client?</dt><dd>Not yet. There&#039;s one page for everyone.</dd></div>
+          </dl>
+        </section>
+        <section id="updates" class="tab">
+          <h2>Updates</h2>
+          <ul class="changes">
+            <li><h3>1.0.0 <span><time datetime="2026-12-18">18 Dec 2026</time></span></h3><p>The first version.</p></li>
+          </ul>
+          <p>To get the newest: <code>sudo -u www-data php scripts/custom/modules.php update</code></p>
+        </section>
+        <section id="discussion" class="tab comments" data-issue="5">
+          <h2>Discussion</h2>
+          <p>Want something changed, or found a problem? Write it on GitHub and it shows up here. A thumbs up on the first post there counts as a like.</p>
+          <p><a class="button" href="https://github.com/MydsiIversen/itflow-modules/issues/5#new_comment_field">Write something</a></p>
+        </section>
+      </div>
+      <aside>
+        <dl class="facts"><div><dt>Author</dt><dd><a href="https://github.com/MydsiIversen">Mads Iversen</a></dd></div><div><dt>Downloads</dt><dd><span data-stat="downloads" data-of="status-page">Not counted yet</span></dd></div><div><dt>Likes</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/issues/5" data-stat="likes" data-of="status-page">Be the first</a></dd></div><div><dt>First release</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Last update</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Category</dt><dd><a href="../#support">Support</a></dd></div><div><dt>Needs</dt><dd>ITFlow 26.12.12 or later</dd></div><div><dt>Adds</dt><dd>One menu item, five tables</dd></div><div><dt>Price</dt><dd>Free, AGPL-3.0</dd></div><div><dt>Source</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/status-page">On GitHub</a></dd></div></dl>
+        <h2>More in support</h2>
+        <ul class="more"><li><img src="../img/on-call.svg" alt="" width="32" height="32"><a href="../on-call/">On call</a></li><li><img src="../img/wallboard.svg" alt="" width="32" height="32"><a href="../wallboard/">Wallboard</a></li></ul>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div class="wide">
+      <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Independent, not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project.</p>
+      <p><a href="https://github.com/MydsiIversen/itflow-modules">Source</a> <a href="https://github.com/MydsiIversen/itflow-modules/issues">Report a problem</a> <a href="https://github.com/MydsiIversen/itflow-modules/blob/main/LICENSE">AGPL-3.0</a></p>
+    </div>
+  </footer>
+  <script src="../page-52648bf8.js" defer></script>
+</body>
+</html>

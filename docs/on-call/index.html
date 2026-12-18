@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>On call - ITFlow Modules</title>
+    <meta name="description" content="Your technicians take turns being on call. Everyone sees who has the phone right now, when it&#039;s their own turn, and who took over tonight.">
+    <meta property="og:title" content="On call - ITFlow Modules">
+    <meta property="og:description" content="Your technicians take turns being on call. Everyone sees who has the phone right now, when it&#039;s their own turn, and who took over tonight.">
+    <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/img/on-call.png">
+    <link rel="icon" href="../mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../page-362c5ba2.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">ITFlow Modules</a>
+      <nav aria-label="Site"><a href="../" class="on">Modules</a><a href="../help/">Help</a><a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Request a module</a><a href="https://github.com/MydsiIversen/itflow-modules">GitHub</a></nav>
+      <form class="search" action="../" role="search"><input type="search" name="q" id="search" placeholder="Search modules" aria-label="Search modules" autocomplete="off"></form>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="back"><a href="../">Modules</a> / <a href="../#support">Support</a></p>
+    <div class="title"><img src="../img/on-call.svg" alt="" width="44" height="44"><div><h1>On call <span class="version">1.0.0</span></h1><p>Who has the phone this week, and who&#039;s next</p></div><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/on-call/">Open the demo</a></div>
+    <nav class="tabs" id="tabs" aria-label="On call"><a href="#overview">Overview</a><a href="#updates">Updates <span>1</span></a><a href="#discussion">Discussion <span data-stat="comments" data-of="on-call"></span></a></nav>
+    <div class="sides turned">
+      <div>
+        <section id="overview" class="tab">
+          <h2 id="install">Install</h2>
+          <div class="install"><pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install on-call</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="small">On your server, in ITFlow's folder. First time? <a href="../help/">See how</a>.</p>
+          <p class="lead">Your technicians take turns being on call. Everyone sees who has the phone right now, when it&#039;s their own turn, and who took over tonight.</p>
+          <figure class="tv"><img src="../img/on-call.png" alt="The on-call page with who is on now, the coming turns and a form to take over hours"></figure>
+          <ul class="features">
+            <li><h3>On call now</h3><p>One name at the top, until when, and their phone number to tap.</p></li>
+            <li><h3>Turns that run by themselves</h3><p>Put people in order and say how long a turn is: a day, a week, two or four. The plan for the coming weeks is there at once.</p></li>
+            <li><h3>Take over some hours</h3><p>Somebody ill, a concert, a swapped weekend? Fill in who and when. The usual turns carry on afterwards.</p></li>
+            <li><h3>People who leave</h3><p>Switch off somebody&#039;s ITFlow account and they stop getting turns.</p></li>
+          </ul>
+          <h2>Once it's installed</h2>
+          <ol class="steps">
+            <li>Open On call in ITFlow&#039;s menu.</li>
+            <li>Add the people who take turns, in the order they follow each other.</li>
+            <li>Choose how long a turn lasts and when the phone is handed over.</li>
+            <li>Anyone who works on tickets can take over hours from then on.</li>
+          </ol>
+          <h2>Good to know</h2>
+          <dl class="questions">
+            <div><dt>Does it send alerts or forward calls?</dt><dd>No. It shows who&#039;s on call. Nothing is sent and your phone system isn&#039;t touched.</dd></div>
+            <div><dt>What happens when I change the order?</dt><dd>The turns are worked out again from the first day, so the person on call now can change too. Hours somebody took over stay as they are.</dd></div>
+          </dl>
+        </section>
+        <section id="updates" class="tab">
+          <h2>Updates</h2>
+          <ul class="changes">
+            <li><h3>1.0.0 <span><time datetime="2026-12-18">18 Dec 2026</time></span></h3><p>The first version.</p></li>
+          </ul>
+          <p>To get the newest: <code>sudo -u www-data php scripts/custom/modules.php update</code></p>
+        </section>
+        <section id="discussion" class="tab comments" data-issue="3">
+          <h2>Discussion</h2>
+          <p>Want something changed, or found a problem? Write it on GitHub and it shows up here. A thumbs up on the first post there counts as a like.</p>
+          <p><a class="button" href="https://github.com/MydsiIversen/itflow-modules/issues/3#new_comment_field">Write something</a></p>
+        </section>
+      </div>
+      <aside>
+        <dl class="facts"><div><dt>Author</dt><dd><a href="https://github.com/MydsiIversen">Mads Iversen</a></dd></div><div><dt>Downloads</dt><dd><span data-stat="downloads" data-of="on-call">Not counted yet</span></dd></div><div><dt>Likes</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/issues/3" data-stat="likes" data-of="on-call">Be the first</a></dd></div><div><dt>First release</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Last update</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Category</dt><dd><a href="../#support">Support</a></dd></div><div><dt>Needs</dt><dd>ITFlow 26.12.12 or later</dd></div><div><dt>Adds</dt><dd>One menu item, three tables</dd></div><div><dt>Price</dt><dd>Free, AGPL-3.0</dd></div><div><dt>Source</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/on-call">On GitHub</a></dd></div></dl>
+        <h2>More in support</h2>
+        <ul class="more"><li><img src="../img/status-page.svg" alt="" width="32" height="32"><a href="../status-page/">Status page</a></li><li><img src="../img/wallboard.svg" alt="" width="32" height="32"><a href="../wallboard/">Wallboard</a></li></ul>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div class="wide">
+      <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Independent, not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project.</p>
+      <p><a href="https://github.com/MydsiIversen/itflow-modules">Source</a> <a href="https://github.com/MydsiIversen/itflow-modules/issues">Report a problem</a> <a href="https://github.com/MydsiIversen/itflow-modules/blob/main/LICENSE">AGPL-3.0</a></p>
+    </div>
+  </footer>
+  <script src="../page-52648bf8.js" defer></script>
+</body>
+</html>

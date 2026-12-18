@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Time used - ITFlow Modules</title>
+    <meta name="description" content="Adds a page to the client portal with the hours you worked, month by month and ticket by ticket. You choose which clients get it.">
+    <meta property="og:title" content="Time used - ITFlow Modules">
+    <meta property="og:description" content="Adds a page to the client portal with the hours you worked, month by month and ticket by ticket. You choose which clients get it.">
+    <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/img/time-used.png">
+    <link rel="icon" href="../mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../page-362c5ba2.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">ITFlow Modules</a>
+      <nav aria-label="Site"><a href="../" class="on">Modules</a><a href="../help/">Help</a><a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Request a module</a><a href="https://github.com/MydsiIversen/itflow-modules">GitHub</a></nav>
+      <form class="search" action="../" role="search"><input type="search" name="q" id="search" placeholder="Search modules" aria-label="Search modules" autocomplete="off"></form>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="back"><a href="../">Modules</a> / <a href="../#portal">Client portal</a></p>
+    <div class="title"><img src="../img/time-used.svg" alt="" width="44" height="44"><div><h1>Time used <span class="version">1.0.0</span></h1><p>Clients see the hours you spent on their tickets</p></div><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/time-used/">Open the demo</a></div>
+    <nav class="tabs" id="tabs" aria-label="Time used"><a href="#overview">Overview</a><a href="#updates">Updates <span>1</span></a><a href="#discussion">Discussion <span data-stat="comments" data-of="time-used"></span></a></nav>
+    <div class="sides turned">
+      <div>
+        <section id="overview" class="tab">
+          <h2 id="install">Install</h2>
+          <div class="install"><pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install time-used</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="small">On your server, in ITFlow's folder. First time? <a href="../help/">See how</a>.</p>
+          <p class="lead">Adds a page to the client portal with the hours you worked, month by month and ticket by ticket. You choose which clients get it.</p>
+          <figure class="tv"><img src="../img/time-used.png" alt="A client&#039;s hours in the portal, month by month with the tickets of one month"></figure>
+          <ul class="features">
+            <li><h3>Month by month</h3><p>Twelve months next to each other, and the tickets behind the one they pick.</p></li>
+            <li><h3>You choose who sees it</h3><p>No client sees anything until you tick them.</p></li>
+            <li><h3>Each contact their own</h3><p>Somebody who only sees their own tickets in the portal only sees the hours on those.</p></li>
+            <li><h3>Names if you want</h3><p>Who did the work stays hidden unless you switch it on. You can also leave out tickets that aren&#039;t billable.</p></li>
+            <li><h3>An overview for you</h3><p>This month and last month for every client, on one page in ITFlow.</p></li>
+          </ul>
+          <figure class="shot"><a href="../img/time-used-choose.png"><img src="../img/time-used-choose.png" alt="See it larger" loading="lazy"></a><figcaption>Hours for every client, and a tick for who sees them in the portal. Click it to see it larger.</figcaption></figure>
+          <h2>Once it's installed</h2>
+          <ol class="steps">
+            <li>Open Time used in ITFlow&#039;s menu.</li>
+            <li>Tick the clients who may see their hours, and press Save.</li>
+            <li>They find Time used in their portal&#039;s menu.</li>
+          </ol>
+          <h2>Good to know</h2>
+          <dl class="questions">
+            <div><dt>Which time is counted?</dt><dd>The time logged on ticket replies and notes, in the month it was logged. The notes themselves aren&#039;t shown here.</dd></div>
+            <div><dt>What do the other clients see?</dt><dd>ITFlow&#039;s portal has one menu for everybody. So as soon as one client is ticked, the others have the menu item too. If they open it, it says their hours aren&#039;t shown.</dd></div>
+            <div><dt>Does it show what&#039;s left of a contract?</dt><dd>No. ITFlow shows that itself, under Contracts in the portal.</dd></div>
+          </dl>
+        </section>
+        <section id="updates" class="tab">
+          <h2>Updates</h2>
+          <ul class="changes">
+            <li><h3>1.0.0 <span><time datetime="2026-12-18">18 Dec 2026</time></span></h3><p>The first version.</p></li>
+          </ul>
+          <p>To get the newest: <code>sudo -u www-data php scripts/custom/modules.php update</code></p>
+        </section>
+        <section id="discussion" class="tab comments" data-issue="6">
+          <h2>Discussion</h2>
+          <p>Want something changed, or found a problem? Write it on GitHub and it shows up here. A thumbs up on the first post there counts as a like.</p>
+          <p><a class="button" href="https://github.com/MydsiIversen/itflow-modules/issues/6#new_comment_field">Write something</a></p>
+        </section>
+      </div>
+      <aside>
+        <dl class="facts"><div><dt>Author</dt><dd><a href="https://github.com/MydsiIversen">Mads Iversen</a></dd></div><div><dt>Downloads</dt><dd><span data-stat="downloads" data-of="time-used">Not counted yet</span></dd></div><div><dt>Likes</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/issues/6" data-stat="likes" data-of="time-used">Be the first</a></dd></div><div><dt>First release</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Last update</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Category</dt><dd><a href="../#portal">Client portal</a></dd></div><div><dt>Needs</dt><dd>ITFlow 26.12.12 or later</dd></div><div><dt>Adds</dt><dd>One menu item, two tables</dd></div><div><dt>Price</dt><dd>Free, AGPL-3.0</dd></div><div><dt>Source</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/time-used">On GitHub</a></dd></div></dl>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div class="wide">
+      <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Independent, not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project.</p>
+      <p><a href="https://github.com/MydsiIversen/itflow-modules">Source</a> <a href="https://github.com/MydsiIversen/itflow-modules/issues">Report a problem</a> <a href="https://github.com/MydsiIversen/itflow-modules/blob/main/LICENSE">AGPL-3.0</a></p>
+    </div>
+  </footer>
+  <script src="../page-52648bf8.js" defer></script>
+</body>
+</html>

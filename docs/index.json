@@ -1,6 +1,6 @@
 {
     "format": 1,
-    "serial": 1797606609,
+    "serial": 1797608454,
     "installer_sha256": "47ee09365d7488c69ae98aa1ef099f63753eaac26d1ef61cb78962e7f027b547",
     "packages": {
         "european-invoices": {
@@ -13,6 +13,50 @@
             "file": "packages/european-invoices-1.0.0.json",
             "release": "https://github.com/MydsiIversen/itflow-modules/releases/download/european-invoices-1.0.0/european-invoices-1.0.0.json",
             "sha256": "af476355ab606fe7ac170bcf8f8810070e9e6b5b2fa323e931c4e76f82579a48"
+        },
+        "on-call": {
+            "kind": "module",
+            "name": "On call",
+            "summary": "Who has the phone this week, and who's next",
+            "version": "1.0.0",
+            "itflow_min": "26.12.12",
+            "where": "It is in the agent menu, with all its settings.",
+            "file": "packages/on-call-1.0.0.json",
+            "release": "https://github.com/MydsiIversen/itflow-modules/releases/download/on-call-1.0.0/on-call-1.0.0.json",
+            "sha256": "fc1db321cbd0100a6edad1a83ce8a852bfeb3ce8f60fd3c17c340f9d1b4565d7"
+        },
+        "password-check": {
+            "kind": "module",
+            "name": "Password check",
+            "summary": "Finds saved passwords that have leaked",
+            "version": "1.0.0",
+            "itflow_min": "26.12.12",
+            "where": "It is in the agent menu.",
+            "file": "packages/password-check-1.0.0.json",
+            "release": "https://github.com/MydsiIversen/itflow-modules/releases/download/password-check-1.0.0/password-check-1.0.0.json",
+            "sha256": "9d4d200758e634d585e40d4fb539a94da0fd073f36fd31f46aabe357975dce17"
+        },
+        "status-page": {
+            "kind": "module",
+            "name": "Status page",
+            "summary": "Tell clients what's down before they call",
+            "version": "1.0.0",
+            "itflow_min": "26.12.12",
+            "where": "It is in the agent menu, with all its settings.",
+            "file": "packages/status-page-1.0.0.json",
+            "release": "https://github.com/MydsiIversen/itflow-modules/releases/download/status-page-1.0.0/status-page-1.0.0.json",
+            "sha256": "6bd958ea57ea42a471666a4bd3303164436a21b72e29e5a3ce45ecd16e8c1cb2"
+        },
+        "time-used": {
+            "kind": "module",
+            "name": "Time used",
+            "summary": "Clients see the hours you spent on their tickets",
+            "version": "1.0.0",
+            "itflow_min": "26.12.12",
+            "where": "It is in the agent menu. Clients see nothing until you tick them there.",
+            "file": "packages/time-used-1.0.0.json",
+            "release": "https://github.com/MydsiIversen/itflow-modules/releases/download/time-used-1.0.0/time-used-1.0.0.json",
+            "sha256": "6a7db681cd77f4e4b3fecc0d9917c33415d826aeed4676e03f18e8ce70c501b4"
         },
         "wallboard": {
             "kind": "module",

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Password check - ITFlow Modules</title>
+    <meta name="description" content="Checks the passwords you keep in ITFlow against known data leaks. You get a list of the ones to change, and no password ever leaves your server.">
+    <meta property="og:title" content="Password check - ITFlow Modules">
+    <meta property="og:description" content="Checks the passwords you keep in ITFlow against known data leaks. You get a list of the ones to change, and no password ever leaves your server.">
+    <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/img/password-check.png">
+    <link rel="icon" href="../mark.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="../page-362c5ba2.css">
+</head>
+<body>
+  <header class="bar">
+    <div class="wide">
+      <a class="brand" href="../"><img src="../mark.svg" alt="" width="24" height="24">ITFlow Modules</a>
+      <nav aria-label="Site"><a href="../" class="on">Modules</a><a href="../help/">Help</a><a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Request a module</a><a href="https://github.com/MydsiIversen/itflow-modules">GitHub</a></nav>
+      <form class="search" action="../" role="search"><input type="search" name="q" id="search" placeholder="Search modules" aria-label="Search modules" autocomplete="off"></form>
+    </div>
+  </header>
+  <main class="wide">
+    <p class="back"><a href="../">Modules</a> / <a href="../#admin">Admin</a></p>
+    <div class="title"><img src="../img/password-check.svg" alt="" width="44" height="44"><div><h1>Password check <span class="version">1.0.0</span></h1><p>Finds saved passwords that have leaked</p></div><a class="button" href="https://itflow-demo.fjordflow.net/see/?to=/agent/custom/password-check/">Open the demo</a></div>
+    <nav class="tabs" id="tabs" aria-label="Password check"><a href="#overview">Overview</a><a href="#updates">Updates <span>1</span></a><a href="#discussion">Discussion <span data-stat="comments" data-of="password-check"></span></a></nav>
+    <div class="sides turned">
+      <div>
+        <section id="overview" class="tab">
+          <h2 id="install">Install</h2>
+          <div class="install"><pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install password-check</code></pre><button type="button" class="copy" hidden>Copy</button></div>
+          <p class="small">On your server, in ITFlow's folder. First time? <a href="../help/">See how</a>.</p>
+          <p class="lead">Checks the passwords you keep in ITFlow against known data leaks. You get a list of the ones to change, and no password ever leaves your server.</p>
+          <figure class="tv"><img src="../img/password-check.png" alt="A list of saved passwords that have leaked or are short, without showing any password"></figure>
+          <ul class="features">
+            <li><h3>Leaked ones first</h3><p>Shows how often each password turned up in leaks, the worst at the top, with a link to the credential.</p></li>
+            <li><h3>Short ones too</h3><p>Anything with fewer than 12 characters is on the list as well.</p></li>
+            <li><h3>Nothing is given away</h3><p>Only the first 5 characters of a fingerprint are sent. Your server does the matching itself.</p></li>
+            <li><h3>Nothing is kept</h3><p>The list is made when you press the button and gone when you leave. There&#039;s no stored overview of weak passwords to steal.</p></li>
+            <li><h3>Free</h3><p>It uses Have I Been Pwned&#039;s password list, which needs no account and no key.</p></li>
+          </ul>
+          <h2>Once it's installed</h2>
+          <ol class="steps">
+            <li>Open Password check in ITFlow&#039;s menu.</li>
+            <li>Pick a client, or leave it on all of them.</li>
+            <li>Press Check. A thousand passwords usually take less than a minute.</li>
+            <li>Change the leaked ones, at the place itself and in ITFlow.</li>
+          </ol>
+          <h2>Good to know</h2>
+          <dl class="questions">
+            <div><dt>What exactly is sent?</dt><dd>The first 5 of the 40 characters of a password&#039;s SHA-1 fingerprint. Hundreds of leaked passwords share those 5, so nobody can tell which one you have, or whether yours is among them.</dd></div>
+            <div><dt>Who can run it?</dt><dd>Anyone who may see credentials in ITFlow, for the clients they may see. The audit log notes each run.</dd></div>
+            <div><dt>Does it find the same password used twice?</dt><dd>ITFlow does that itself: open Credentials and choose Reused password.</dd></div>
+          </dl>
+        </section>
+        <section id="updates" class="tab">
+          <h2>Updates</h2>
+          <ul class="changes">
+            <li><h3>1.0.0 <span><time datetime="2026-12-18">18 Dec 2026</time></span></h3><p>The first version.</p></li>
+          </ul>
+          <p>To get the newest: <code>sudo -u www-data php scripts/custom/modules.php update</code></p>
+        </section>
+        <section id="discussion" class="tab comments" data-issue="4">
+          <h2>Discussion</h2>
+          <p>Want something changed, or found a problem? Write it on GitHub and it shows up here. A thumbs up on the first post there counts as a like.</p>
+          <p><a class="button" href="https://github.com/MydsiIversen/itflow-modules/issues/4#new_comment_field">Write something</a></p>
+        </section>
+      </div>
+      <aside>
+        <dl class="facts"><div><dt>Author</dt><dd><a href="https://github.com/MydsiIversen">Mads Iversen</a></dd></div><div><dt>Downloads</dt><dd><span data-stat="downloads" data-of="password-check">Not counted yet</span></dd></div><div><dt>Likes</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/issues/4" data-stat="likes" data-of="password-check">Be the first</a></dd></div><div><dt>First release</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Last update</dt><dd><time datetime="2026-12-18">18 Dec 2026</time></dd></div><div><dt>Category</dt><dd><a href="../#admin">Admin</a></dd></div><div><dt>Needs</dt><dd>ITFlow 26.12.12 or later</dd></div><div><dt>Adds</dt><dd>One menu item</dd></div><div><dt>Price</dt><dd>Free, AGPL-3.0</dd></div><div><dt>Source</dt><dd><a href="https://github.com/MydsiIversen/itflow-modules/tree/main/modules/password-check">On GitHub</a></dd></div></dl>
+      </aside>
+    </div>
+  </main>
+  <footer>
+    <div class="wide">
+      <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Independent, not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project.</p>
+      <p><a href="https://github.com/MydsiIversen/itflow-modules">Source</a> <a href="https://github.com/MydsiIversen/itflow-modules/issues">Report a problem</a> <a href="https://github.com/MydsiIversen/itflow-modules/blob/main/LICENSE">AGPL-3.0</a></p>
+    </div>
+  </footer>
+  <script src="../page-52648bf8.js" defer></script>
+</body>
+</html>
