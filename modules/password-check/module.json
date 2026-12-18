@@ -1,5 +1,6 @@
 {
     "name": "Password check",
+    "issue": 4,
     "version": "1.0.0",
     "category": "admin",
     "added": "2026-12-18",
