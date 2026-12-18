@@ -62,6 +62,7 @@ function build(): void
 function info(string $version, array $more = []): string
 {
     return json_encode($more + ['name' => 'Notes', 'summary' => 'Test', 'description' => 'Test', 'version' => $version, 'itflow_min' => '26.1.0', 'demo' => '/agent/custom/test-notes/',
+        'features' => array_fill(0, 3, ['title' => 'Point', 'text' => 'Explained']),
         'links' => [['name' => 'Notes', 'uri' => '/agent/custom/test-notes/', 'icon' => 'book', 'menu' => 'agent']]]);
 }
 

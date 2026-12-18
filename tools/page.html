@@ -5,41 +5,50 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>Modules for ITFlow</title>
-    <meta name="description" content="Free modules and fixes for ITFlow, installed with one command.">
+    <meta name="description" content="Free modules for the ITFlow you host yourself. Try each one live, then install it with one line.">
+    <meta property="og:title" content="Modules for ITFlow">
+    <meta property="og:description" content="Free modules for the ITFlow you host yourself. Try each one live, then install it with one line.">
+    <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/{{picture}}">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="preload" href="font/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="page.css">
 </head>
 <body>
-    <header>
-      <h1>Modules for ITFlow</h1>
-      <p>Free add-ons for the ITFlow you host yourself. Go to your ITFlow folder, run one command, and it's there.</p>
-    </header>
-    <main>
-      <h2>Modules and fixes</h2>
+  <header>
+    <div class="wide hero">
+      <div>
+        <h1>More for your ITFlow, one line away</h1>
+        <p>Free modules for the ITFlow you host yourself. Try each one live, then paste one line to install it.</p>
+        <p class="actions">{{demo}} <span>No sign-up. Made-up tickets, really moving.</span></p>
+      </div>
+      {{preview}}
+    </div>
+  </header>
+  <main class="wide">
+    {{index}}
 {{cards}}
-      <p>Missing something? <a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Ask for a module</a>.</p>
-      <h2>Good to know</h2>
-      <dl>
-        <dt>Where do I run it?</dt>
-        <dd>On the server, in ITFlow's folder: <code>cd /var/www/itflow.example.com</code>. <code>www-data</code> is the user that owns ITFlow's files on most servers. If yours is another, the command tells you.</dd>
-        <dt>Is it safe for my ITFlow?</dt>
-        <dd>A module can only write to its own folder, its own tables and the menus, and the installer enforces that. If a step fails, it is undone. Every package is signed, and one that was changed on the way is refused. A module still runs inside ITFlow, with the access of whoever opens it, so read the source before you install it. It's short.</dd>
-        <dt>What about ITFlow's updates?</dt>
-        <dd>Modules stay. A <em>fix</em> changes ITFlow's own files, so an update takes it out; the installer shows a line for cron that puts it back, until ITFlow has the fix itself.</dd>
-        <dt>And backups?</dt>
-        <dd>ITFlow's backup holds a module's data, not its files. After restoring one, run <code>restore</code>.</dd>
-        <dt>Something is wrong, or missing</dt>
-        <dd><a href="https://github.com/MydsiIversen/itflow-modules/issues">Open an issue</a>. Please don't ask the ITFlow project about these.</dd>
-      </dl>
+    <aside>
+      <h2>What's missing in your ITFlow?</h2>
+      <p>Tell me, and it might be the next module. <a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Ask for a module</a></p>
+    </aside>
 
-      <h2>After the first one</h2>
-      <p>The installer keeps itself in ITFlow, so it's shorter from then on:</p>
-      <pre><code>sudo -u www-data php scripts/custom/modules.php list
-sudo -u www-data php scripts/custom/modules.php update
-sudo -u www-data php scripts/custom/modules.php remove wallboard</code></pre>
-    </main>
-    <footer>
-      <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project. <a href="https://github.com/MydsiIversen/itflow-modules">Source</a>, AGPL-3.0.</p>
-    </footer>
-    <script src="page.js" defer></script>
+    <section class="know">
+      <h2>Before you install</h2>
+      <dl>
+        <div><dt>Where do I paste it?</dt>
+        <dd>On your server, in ITFlow's folder: <code>cd /var/www/itflow.example.com</code>. <code>www-data</code> owns ITFlow's files on most servers. If it's another user on yours, the command tells you.</dd></div>
+        <div><dt>Is it safe?</dt>
+        <dd>A module can only write to its own folder, its own tables and the menus. Packages are signed, a changed one is refused, and a step that fails is undone. It does run inside ITFlow, so read the source first. It's short.</dd></div>
+        <div><dt>Do ITFlow's updates remove it?</dt>
+        <dd>No, modules stay. Fixes are different: they change ITFlow's own files, so an update takes them out. The installer gives you a line for cron that puts them back.</dd></div>
+        <div><dt>How do I update or remove one?</dt>
+        <dd><code>sudo -u www-data php scripts/custom/modules.php update</code>, or <code>remove wallboard</code>. After restoring an ITFlow backup, run <code>restore</code>.</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="wide">
+    <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project, so please <a href="https://github.com/MydsiIversen/itflow-modules/issues">report problems here</a>, not to them. <a href="https://github.com/MydsiIversen/itflow-modules">Source</a>, AGPL-3.0.</p>
+  </footer>
+  <script src="page.js" defer></script>
 </body>
 </html>

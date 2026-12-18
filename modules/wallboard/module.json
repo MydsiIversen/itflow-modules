@@ -3,7 +3,39 @@
     "issue": 1,
     "version": "1.1.1",
     "summary": "Open tickets on a big screen",
-    "description": "A full-screen page for the office TV: how many tickets are open, unassigned, waiting for a reply from you, overdue or booked for today, the next deadlines, how many each technician has, and what just came in or got resolved. Tickets move as they change, and you choose how lively. Give each TV its own link that opens without signing in, only from the addresses you allow, with or without client names. Counts the same way as ITFlow's own ticket list.",
+    "description": "Put your service desk on the office TV. One look tells everyone what's waiting, what's late and who's on it.",
+    "features": [
+        {
+            "title": "What's due next",
+            "text": "The twelve nearest deadlines, with the time left in plain words. Amber in the last half hour, red once it's late."
+        },
+        {
+            "title": "Who has what",
+            "text": "Open tickets for each technician, and how many of them are overdue."
+        },
+        {
+            "title": "Things move",
+            "text": "New tickets slide in, resolved ones leave in green, numbers count along. Choose off, calm or lively."
+        },
+        {
+            "title": "A link for every TV",
+            "text": "Opens without signing in. Pick what each screen shows, and switch a link off whenever you like."
+        },
+        {
+            "title": "Only where you allow it",
+            "text": "TV links open from the IP addresses you list and nowhere else. Client names stay hidden until you turn them on."
+        },
+        {
+            "title": "Numbers you can trust",
+            "text": "It counts the same way as ITFlow's own ticket list, so the two always match."
+        }
+    ],
+    "images": [
+        {
+            "file": "settings.png",
+            "caption": "Every setting on one page: TV links, allowed addresses and your own view."
+        }
+    ],
     "itflow_min": "26.12.12",
     "demo": "/agent/custom/wallboard/screen.php",
     "where": "It is in the agent menu, with all its settings.",

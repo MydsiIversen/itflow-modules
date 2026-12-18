@@ -87,7 +87,13 @@ foreach (glob('modules/*', GLOB_ONLYDIR) as $folder) {
     }
     // The demo has every module; its link signs a visitor in and opens this page
     preg_match("#^/(agent|admin)/custom/$slug/[A-Za-z0-9_./-]*$#", $info['demo'] ?? '') || stop("$slug: demo has to be the page the demo link opens, like /agent/custom/$slug/");
-    $packages[$slug] = [$info, ['slug' => $slug, 'kind' => 'module', 'version' => $info['version'], 'files' => $files, 'sql' => (object) $sql, 'links' => $info['links'] ?? []], "$folder/screenshot.png"];
+    // Every module is explained: three to six short points
+    $points = array_filter($info['features'] ?? [], fn($feature) => !empty($feature['title']) && !empty($feature['text']));
+    count($points) >= 3 && count($points) <= 6 && $points === ($info['features'] ?? []) || stop("$slug: features has to explain it in three to six points, each with a title and a text");
+    foreach ($info['images'] ?? [] as $image) {
+        preg_match('/^[a-z0-9-]+\.png$/', $image['file'] ?? '') && is_file("$folder/{$image['file']}") && !empty($image['caption']) || stop("$slug: an image needs its .png file and a caption");
+    }
+    $packages[$slug] = [$info, ['slug' => $slug, 'kind' => 'module', 'version' => $info['version'], 'files' => $files, 'sql' => (object) $sql, 'links' => $info['links'] ?? []], $folder];
 }
 foreach (glob('fixes/*', GLOB_ONLYDIR) as $folder) {
     $slug = basename($folder);
@@ -100,7 +106,7 @@ foreach (glob('fixes/*', GLOB_ONLYDIR) as $folder) {
     foreach ($m[1] as $path) {
         preg_match('#^b/(?!\.git/|config\.php|uploads/)[A-Za-z0-9_./-]+$#', $path) && !str_contains($path, '..') || stop("$slug: a fix can't touch $path");
     }
-    $packages[$slug] = [$info, ['slug' => $slug, 'kind' => 'fix', 'version' => $info['version'], 'patch' => base64_encode($patch)], "$folder/screenshot.png"];
+    $packages[$slug] = [$info, ['slug' => $slug, 'kind' => 'fix', 'version' => $info['version'], 'patch' => base64_encode($patch)], $folder];
 }
 $packages || stop('nothing to build');
 ksort($packages);
@@ -109,7 +115,8 @@ ksort($packages);
 @mkdir("$out/img", 0755, true);
 $index = ['format' => 1, 'serial' => 0, 'installer_sha256' => '', 'packages' => []];
 $cards = '';
-foreach ($packages as $slug => [$info, $package, $screenshot]) {
+$first = array_key_first(array_filter($packages, fn($package) => is_file("$package[2]/preview.mp4"))) ?? '';
+foreach ($packages as $slug => [$info, $package, $folder]) {
     $file = "packages/$slug-{$info['version']}.json";
     $json = json($package);
     if (is_file("$out/$file") && file_get_contents("$out/$file") !== $json) {
@@ -121,9 +128,11 @@ foreach ($packages as $slug => [$info, $package, $screenshot]) {
         'itflow_min' => $info['itflow_min'], 'itflow_max' => $info['itflow_max'] ?? '', 'where' => $info['where'] ?? '',
         'file' => $file, 'sha256' => hash('sha256', $json),
     ], fn($value) => $value !== '');
-    $cards .= card($slug, $info, $package['kind'], is_file($screenshot));
-    if (is_file($screenshot)) {
-        copy($screenshot, "$out/img/$slug.png");
+    $cards .= card($slug, $info, $package, $folder, $slug === $first);
+    foreach (['screenshot.png' => "$slug.png", 'preview.mp4' => "$slug.mp4", 'preview.jpg' => "$slug.jpg"] + array_map(fn($file) => "$slug-$file", array_column($info['images'] ?? [], 'file', 'file')) as $file => $as) {
+        if (is_file("$folder/$file")) {
+            copy("$folder/$file", "$out/img/$as");
+        }
     }
 }
 
@@ -144,26 +153,81 @@ if ($index != $before) {
     file_put_contents("$out/index.json.sig", base64_encode($signature) . "\n");
 }
 
-file_put_contents("$out/index.html", strtr(file_get_contents('tools/page.html'), ['{{cards}}' => $cards]));
+file_put_contents("$out/index.html", strtr(file_get_contents('tools/page.html'), [
+    '{{cards}}' => $cards,
+    '{{preview}}' => $first === '' ? '' : preview($first, $packages[$first][0], $packages[$first][2]),
+    '{{demo}}' => $first === '' ? '' : demoButton($packages[$first][0]),
+    '{{picture}}' => "img/$first.png",
+    // A way down the page, once there is more than one to choose from
+    '{{index}}' => count($packages) < 2 ? '' : '<nav><ul>' . implode('', array_map(fn($slug) => "<li><a href=\"#$slug\"><strong>" . htmlspecialchars($packages[$slug][0]['name']) . '</strong> ' . htmlspecialchars($packages[$slug][0]['summary']) . '</a></li>', array_keys($packages))) . '</ul></nav>',
+]));
+@mkdir("$out/font", 0755, true);
+foreach (glob('tools/font/*') as $file) {
+    copy($file, "$out/font/" . basename($file));
+}
 copy('tools/page.css', "$out/page.css");
 copy('tools/page.js', "$out/page.js");
 touch("$out/.nojekyll");
 echo count($packages) . " package(s), serial {$index['serial']}\n";
 
-function card(string $slug, array $info, string $kind, bool $screenshot): string
+/** What a package puts into an ITFlow, read from the package itself. */
+function adds(array $package, string $own): string
+{
+    $many = fn(int $count, string $one) => ([1 => 'one', 'two', 'three', 'four', 'five', 'six'][$count] ?? $count) . " $one" . ($count === 1 ? '' : 's');
+    if ($package['kind'] === 'fix') {
+        preg_match_all('#^\+\+\+ b/#m', base64_decode($package['patch']), $m);
+        return 'Changes ' . $many(count($m[0]), 'file') . ' of ITFlow itself.';
+    }
+    preg_match_all("/CREATE TABLE IF NOT EXISTS `?($own\w+)/", implode("\n", array_merge(...array_values((array) $package['sql']) ?: [[]])), $m);
+    $parts = array_filter([$package['links'] ? $many(count($package['links']), 'menu item') : '', $m[1] ? $many(count(array_unique($m[1])), 'table') . ' of its own' : '']);
+    return ($parts ? 'Adds ' . implode(' and ', $parts) . ". ITFlow's" : "ITFlow's") . ' own files stay untouched.';
+}
+
+/** The recording of a module at work, in a TV - or its picture while there is no recording. */
+function preview(string $slug, array $info, string $folder): string
+{
+    $alt = htmlspecialchars($info['screenshot_alt'] ?? $info['name'], ENT_QUOTES);
+    if (is_file("$folder/preview.mp4")) {
+        return "<figure class=\"tv\"><video src=\"img/$slug.mp4\" poster=\"img/$slug.jpg\" autoplay muted loop playsinline aria-label=\"$alt\"></video><button type=\"button\" class=\"pause\">Pause</button></figure>";
+    }
+    return is_file("$folder/screenshot.png") ? "<figure class=\"tv\"><img src=\"img/$slug.png\" alt=\"$alt\"></figure>" : '';
+}
+
+function demoButton(array $info): string
+{
+    return empty($info['demo']) ? '' : '<a class="button" href="' . htmlspecialchars(DEMO . $info['demo'], ENT_QUOTES) . '">Open the demo</a>';
+}
+
+function card(string $slug, array $info, array $package, string $folder, bool $first): string
 {
     $e = fn($text) => htmlspecialchars((string) $text, ENT_QUOTES);
-    $fits = 'ITFlow ' . $info['itflow_min'] . (empty($info['itflow_max']) ? ' and later' : ($info['itflow_max'] === $info['itflow_min'] ? '' : ' to ' . $info['itflow_max']));
-    return "\n      <article id=\"$slug\">\n"
-        . "        <h3>{$e($info['name'])} <span class=\"version\">{$e($info['version'])}</span>" . ($kind === 'fix' ? ' <span class="kind">Fix</span>' : '') . "</h3>\n"
-        . "        <p>{$e($info['description'])}</p>\n"
-        . ($screenshot ? "        <a href=\"img/$slug.png\"><img src=\"img/$slug.png\" alt=\"{$e($info['screenshot_alt'] ?? $info['name'])}\" loading=\"lazy\"></a>\n" : '')
-        . (empty($info['demo']) ? '' : "        <p><a class=\"button\" href=\"" . $e(DEMO . $info['demo']) . "\">Open the demo</a> <span class=\"meta\">No sign-up. Made-up data, fresh every night.</span></p>\n")
+    $kind = $package['kind'];
+    $fits = 'ITFlow ' . $info['itflow_min'] . (empty($info['itflow_max']) ? ' or later' : ($info['itflow_max'] === $info['itflow_min'] ? '' : ' to ' . $info['itflow_max']));
+    $html = "\n    <article id=\"$slug\">\n"
+        . "      <h2>{$e($info['name'])}" . ($kind === 'fix' ? ' <span class="kind">Fix</span>' : '') . "</h2>\n"
+        . "      <p class=\"lead\">{$e($info['description'])}</p>\n"
+        // The first one is in the TV at the top of the page
+        . ($first ? '' : '      ' . preview($slug, $info, $folder) . "\n");
+    if (!empty($info['features'])) {
+        $html .= "      <ul class=\"features\">\n";
+        foreach ($info['features'] as $feature) {
+            $html .= "        <li><h3>{$e($feature['title'])}</h3><p>{$e($feature['text'])}</p></li>\n";
+        }
+        $html .= "      </ul>\n";
+    }
+    $html .= "      <div class=\"install\">\n"
         . "        <pre><code>curl -fsSL https://mydsiiversen.github.io/itflow-modules/modules.php | sudo -u www-data php -- install $slug</code></pre>\n"
-        . "        <p class=\"meta\">$fits. <a href=\"" . REPO . "/tree/main/" . ($kind === 'fix' ? 'fixes' : 'modules') . "/$slug\">Source</a></p>\n"
-        . (empty($info['issue']) ? '' : "        <section class=\"comments\" data-issue=\"" . intval($info['issue']) . "\">\n"
-            . "          <h4>Requests and comments</h4>\n"
-            . "          <p><a href=\"" . REPO . '/issues/' . intval($info['issue']) . "#new_comment_field\">Add yours on GitHub</a></p>\n"
-            . "        </section>\n")
-        . "      </article>\n";
+        . "        <button type=\"button\" class=\"copy\" hidden>Copy</button>\n"
+        . "      </div>\n"
+        . "      <p class=\"meta\">Version {$e($info['version'])}, for $fits. " . adds($package, 'mod_' . str_replace('-', '_', $slug) . '__') . "</p>\n"
+        . '      <p class="actions">' . demoButton($info) . ' <a href="' . REPO . '/tree/main/' . ($kind === 'fix' ? 'fixes' : 'modules') . "/$slug\">Read the source</a></p>\n";
+    foreach ($info['images'] ?? [] as $image) {
+        $html .= "      <figure class=\"shot\"><a href=\"img/$slug-{$image['file']}\"><img src=\"img/$slug-{$image['file']}\" alt=\"\" loading=\"lazy\"></a><figcaption>{$e($image['caption'])}</figcaption></figure>\n";
+    }
+    return $html
+        . (empty($info['issue']) ? '' : "      <section class=\"comments\" data-issue=\"" . intval($info['issue']) . "\">\n"
+            . "        <h3>Requests and comments</h3>\n"
+            . "        <p>Something you'd change? <a href=\"" . REPO . '/issues/' . intval($info['issue']) . "#new_comment_field\">Say so on GitHub</a></p>\n"
+            . "      </section>\n")
+        . "    </article>\n";
 }
