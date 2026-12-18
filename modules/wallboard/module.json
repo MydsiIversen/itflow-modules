@@ -3,10 +3,10 @@
     "issue": 1,
     "version": "1.1.0",
     "summary": "Open tickets on a big screen",
-    "description": "A full-screen page for the office TV: how many tickets are open, unassigned, waiting for a reply from you, overdue or booked for today, the next deadlines counting down, how many each technician has, and what just came in or got resolved. Tickets move as they change, and you choose how lively. Make a link for each TV that opens it without signing in, with or without client names. Counts the same way as ITFlow's own ticket list.",
+    "description": "A full-screen page for the office TV: how many tickets are open, unassigned, waiting for a reply from you, overdue or booked for today, the next deadlines counting down, how many each technician has, and what just came in or got resolved. Tickets move as they change, and you choose how lively. Give each TV its own link that opens without signing in, only from the addresses you allow, with or without client names. Counts the same way as ITFlow's own ticket list.",
     "itflow_min": "26.12.12",
-    "demo": "/agent/custom/wallboard/",
-    "where": "Open it from Wallboard in the agent menu.",
+    "demo": "/agent/custom/wallboard/screen.php",
+    "where": "It is in the agent menu, with all its settings.",
     "screenshot_alt": "The wallboard with six counters, deadlines counting down, open tickets per technician and the latest tickets",
     "links": [
         {
@@ -14,8 +14,7 @@
             "description": "Open tickets on a big screen",
             "uri": "/agent/custom/wallboard/",
             "icon": "tv",
-            "menu": "agent",
-            "new_tab": true
+            "menu": "agent"
         }
     ]
 }

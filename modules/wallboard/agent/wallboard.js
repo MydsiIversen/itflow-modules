@@ -6,7 +6,6 @@
     const state = document.getElementById('state');
     const clock = document.getElementById('clock');
     const news = document.getElementById('news');
-    const choice = document.getElementById('motion');
     const meta = () => document.getElementById('meta').dataset;
     const build = meta().build;
     let skew = meta().now * 1000 - Date.now();    // the server's clock, as a TV's own is often wrong
@@ -15,18 +14,8 @@
 
     // ---------- animations: off, calm (things move) or lively (and news comes across the screen) ----------
 
-    function motion() {
-        return document.body.dataset.motion;
-    }
-    if (choice) {
-        const saved = localStorage.getItem('wallboard-motion');
-        choice.value = ['off', 'calm', 'lively'].includes(saved) ? saved : (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'off' : 'calm');
-        document.body.dataset.motion = choice.value;
-        choice.addEventListener('change', () => {
-            document.body.dataset.motion = choice.value;
-            localStorage.setItem('wallboard-motion', choice.value);
-        });
-    }
+    const still = matchMedia('(prefers-reduced-motion: reduce)');
+    const motion = () => still.matches ? 'off' : meta().motion;
 
     const play = (element, frames, time, more) => element.animate(frames, Object.assign({ duration: time, easing: 'cubic-bezier(.2, .7, .2, 1)' }, more));
     const keyed = () => new Map([...board.querySelectorAll('[data-key]')].map((element) => [element.dataset.key, element]));
@@ -164,14 +153,13 @@
             const answer = await fetch(document.body.dataset.refresh, { cache: 'no-store' });
             if (answer.redirected) {
                 lost('Signed out. Reload the page to sign in.');
-            } else if (answer.status === 404) {
-                // The TV link was switched off: nothing of it stays on the screen
+            } else if (answer.status === 403 || answer.status === 404) {
+                // The TV link was switched off, or its address isn't allowed any more: nothing of it stays on the screen
                 location.reload();
             } else if (!answer.ok) {
                 throw new Error(answer.status);
             } else {
                 await show(await answer.text());
-                document.body.dataset.motion = meta().motion || document.body.dataset.motion;
                 skew = meta().now * 1000 - Date.now();
                 last = Date.now();
                 state.textContent = '';

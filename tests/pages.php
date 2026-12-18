@@ -14,12 +14,12 @@ $cookies = [];
 $failed = 0;
 
 /** One request, as through a proxy that does the HTTPS. [status, body, where it is sent on to] */
-function ask(string $path, array $post = []): array
+function ask(string $path, array $post = [], array $headers = []): array
 {
     global $address, $cookies;
     $curl = curl_init("http://$address$path");
     $sent = implode('; ', array_map(fn($name, $value) => "$name=$value", array_keys($cookies), $cookies));
-    curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_USERAGENT => 'Mozilla/5.0 (X11; Linux x86_64) Firefox/140.0', CURLOPT_HTTPHEADER => ['X-Forwarded-Proto: https', "Cookie: $sent"],
+    curl_setopt_array($curl, [CURLOPT_RETURNTRANSFER => true, CURLOPT_USERAGENT => 'Mozilla/5.0 (X11; Linux x86_64) Firefox/140.0', CURLOPT_HTTPHEADER => ['X-Forwarded-Proto: https', "Cookie: $sent", ...$headers],
         CURLOPT_HEADERFUNCTION => function ($curl, $line) use (&$cookies) {
             if (preg_match('/^Set-Cookie:\s*([^=]+)=([^;]*)/i', $line, $m)) {
                 $cookies[$m[1]] = $m[2];
@@ -41,12 +41,12 @@ function check(string $what, bool $ok, string $more = ''): void
 }
 
 /** The same request from a browser that isn't signed in. */
-function askSignedOut(string $path, array $post = []): array
+function askSignedOut(string $path, array $post = [], array $headers = []): array
 {
     global $cookies;
     $signed_in = $cookies;
     $cookies = [];
-    $answer = ask($path, $post);
+    $answer = ask($path, $post, $headers);
     $cookies = $signed_in;
     return $answer;
 }
@@ -71,7 +71,9 @@ foreach (glob(dirname(__DIR__) . '/modules/*/module.json') as $file) {
     $failed += $ok ? 0 : 1;
     // What else a module wants to be sure of: modules/<name>/test.php, with ask() and check()
     if ($ok && is_file(dirname($file) . '/test.php')) {
-        require dirname($file) . '/test.php';
+        (static function (string $test, string $itflow): void {
+            require $test;
+        })(dirname($file) . '/test.php', $itflow);
     }
 }
 unlink($log);

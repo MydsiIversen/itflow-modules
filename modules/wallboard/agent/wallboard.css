@@ -31,9 +31,8 @@ h2 { margin: 0 0 .7rem; font-size: 1.15rem; font-weight: 600; color: var(--quiet
 #state { margin: 0 auto 0 0; color: var(--quiet); }
 #state.lost { color: var(--late); font-weight: 600; }
 #clock { font-size: 1.7rem; font-weight: 600; }
-.control { color: var(--quiet); font: inherit; text-decoration: none; }
-a.control, button.control, .control select { border: 1px solid var(--line); border-radius: .4rem; padding: .35rem .8rem; background: var(--ground); color: var(--quiet); font: inherit; cursor: pointer; }
-a.control:hover, button.control:hover, .control select:hover, .control:focus-visible { color: var(--text); border-color: var(--quiet); }
+.control { border: 1px solid var(--line); border-radius: .4rem; padding: .35rem .8rem; background: var(--ground); color: var(--quiet); font: inherit; text-decoration: none; cursor: pointer; }
+.control:hover, .control:focus-visible { color: var(--text); border-color: var(--quiet); }
 :fullscreen .control { display: none; }
 
 main { display: grid; grid-template-columns: minmax(0, 1fr) 24rem; gap: 1.2rem; }

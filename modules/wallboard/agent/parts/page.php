@@ -2,7 +2,7 @@
 
 /*
  * Wallboard - the page around the board, for someone signed in and for a TV link.
- * $wallboard: view, details, scope, motion ('' lets the viewer choose), refresh (address of the board), admin
+ * $wallboard: as for board.php, with refresh (the address of the board on its own) and settings (the start page, '' on a TV)
  */
 
 isset($wallboard) || exit;
@@ -23,16 +23,11 @@ $wallboard_company = escapeHtml(mysqli_fetch_row(mysqli_query($mysqli, 'SELECT c
     <?= faviconHtml() ?>
     <link rel="stylesheet" href="<?= staticFileUrl('/agent/custom/wallboard/wallboard.css') ?>">
 </head>
-<body data-refresh="<?= escapeHtml($wallboard['refresh']) ?>" data-motion="<?= escapeHtml($wallboard['motion']) ?>">
+<body data-refresh="<?= escapeHtml($wallboard['refresh']) ?>">
     <header>
         <h1><?= $wallboard_company ?></h1>
         <p id="state" role="status"></p>
-        <?php if ($wallboard['motion'] === '') { ?>
-            <label class="control">Animations
-                <select id="motion"><option value="off">Off</option><option value="calm">Calm</option><option value="lively">Lively</option></select>
-            </label>
-            <?php if ($wallboard['admin']) { ?><a class="control" href="tvs.php">TV links</a><?php } ?>
-        <?php } ?>
+        <?php if ($wallboard['settings'] !== '') { ?><a class="control" href="<?= escapeHtml($wallboard['settings']) ?>">Settings</a><?php } ?>
         <button type="button" class="control" id="full">Full screen</button>
         <time id="clock"></time>
     </header>

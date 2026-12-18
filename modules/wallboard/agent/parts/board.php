@@ -4,8 +4,8 @@
  * Wallboard - the counters, the urgent tickets, who has how many and what just happened.
  * The counters use the same conditions as ITFlow's ticket list (agent/tickets.php), so the numbers match it.
  *
- * $wallboard: view (all, numbers or tickets), details (client names and subjects), scope (SQL for the clients that may be seen),
- * motion (a TV link's animations, so a change reaches a TV that is on)
+ * $wallboard: view (all, numbers or tickets), details (client names and subjects), motion (off, calm or lively),
+ * scope (SQL for the clients that may be seen)
  */
 
 isset($wallboard) || exit;
@@ -36,7 +36,7 @@ $wallboard_counts = mysqli_fetch_assoc(mysqli_query($mysqli, 'SELECT ' . implode
 $wallboard_build = max(array_map('filemtime', [...glob(dirname(__DIR__) . '/*'), ...glob(__DIR__ . '/*')]));
 
 ?>
-<div id="meta" data-now="<?= time() ?>" data-build="<?= $wallboard_build ?>" data-view="<?= escapeHtml($wallboard['view']) ?>" data-motion="<?= escapeHtml($wallboard['motion'] ?? '') ?>"></div>
+<div id="meta" data-now="<?= time() ?>" data-build="<?= $wallboard_build ?>" data-view="<?= escapeHtml($wallboard['view']) ?>" data-motion="<?= escapeHtml($wallboard['motion']) ?>"></div>
 <ul class="counters">
     <?php foreach ($wallboard_counters as $key => $counter) {
         $count = intval($wallboard_counts[$key] ?? 0); ?>

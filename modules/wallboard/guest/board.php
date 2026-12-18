@@ -6,6 +6,5 @@
 
 require_once $_SERVER['DOCUMENT_ROOT'] . '/agent/custom/wallboard/parts/tv.php';
 
-header('Cache-Control: no-store');
-$wallboard = ['view' => $tv['tv_view'], 'details' => $tv['tv_details'] == 1, 'scope' => '', 'motion' => $tv['tv_motion']];
+$wallboard = ['view' => $tv['tv_view'], 'details' => $tv['tv_details'] == 1, 'motion' => $tv['tv_motion'], 'scope' => ''];
 require $_SERVER['DOCUMENT_ROOT'] . '/agent/custom/wallboard/parts/board.php';
