@@ -12,6 +12,23 @@ document.querySelectorAll('.tv video').forEach((video) => {
     label();
 });
 
+// A picture, as large as the screen allows. A click anywhere or Escape closes it
+document.querySelectorAll('.shot a').forEach((link) => {
+    link.addEventListener('click', (event) => {
+        event.preventDefault();
+        const large = document.createElement('dialog');
+        const image = document.createElement('img');
+        large.className = 'large';
+        image.src = link.href;
+        image.alt = link.closest('figure').querySelector('figcaption').textContent.replace(' Click it to see it larger.', '');
+        large.append(image);
+        large.addEventListener('click', () => large.close());
+        large.addEventListener('close', () => large.remove());
+        document.body.append(large);
+        large.showModal();
+    });
+});
+
 document.querySelectorAll('.copy').forEach((button) => {
     button.hidden = !navigator.clipboard;
     button.addEventListener('click', async () => {
