@@ -1,17 +1,17 @@
 {
     "format": 1,
-    "serial": 1797599250,
+    "serial": 1797599454,
     "installer_sha256": "50bd7d94139f6d24efad90c92e015d06bcff3b006112b8a18c7754067ba4b964",
     "packages": {
         "wallboard": {
             "kind": "module",
             "name": "Wallboard",
             "summary": "Open tickets on a big screen",
-            "version": "1.1.0",
+            "version": "1.1.1",
             "itflow_min": "26.12.12",
             "where": "It is in the agent menu, with all its settings.",
-            "file": "packages/wallboard-1.1.0.json",
-            "sha256": "fea72f789180ae7d6bf780b0cad692c76aab70cc1539e68e40d16d665bfc63f5"
+            "file": "packages/wallboard-1.1.1.json",
+            "sha256": "43eb5e06969459ba950b3a537c9b2d18684d903aab7c54e53c263f1d698954f0"
         }
     }
 }
