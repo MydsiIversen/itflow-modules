@@ -5,39 +5,46 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="color-scheme" content="light dark">
     <title>Modules for ITFlow</title>
-    <meta name="description" content="Free modules for the ITFlow you host yourself. Try each one live, then install it with one line.">
+    <meta name="description" content="Free add-ons for the ITFlow you host yourself. Try them live, install them with one line.">
     <meta property="og:title" content="Modules for ITFlow">
-    <meta property="og:description" content="Free modules for the ITFlow you host yourself. Try each one live, then install it with one line.">
+    <meta property="og:description" content="Free add-ons for the ITFlow you host yourself. Try them live, install them with one line.">
     <meta property="og:image" content="https://mydsiiversen.github.io/itflow-modules/img/wallboard.png">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preload" href="font/barlow-semi-condensed-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="icon" href="img/wallboard.svg" type="image/svg+xml">
     <link rel="stylesheet" href="page.css">
 </head>
 <body>
   <header>
-    <div class="wide hero front">
+    <div class="wide top">
       <div>
-        <h1>More for your ITFlow, one line away</h1>
-        <p>Free modules for the ITFlow you host yourself. Try each one live, then paste one line to install it.</p>
+        <h1>Modules for ITFlow</h1>
+        <p>Free add-ons for the ITFlow you host yourself. Try them live, install them with one line.</p>
       </div>
-      <div class="newest"><figure class="tv"><video src="img/wallboard.mp4" poster="img/wallboard.jpg" autoplay muted loop playsinline aria-label="The wallboard with six counters, the next deadlines, open tickets per technician and the latest tickets"></video><button type="button" class="pause">Pause</button></figure><p>Newest: <a href="wallboard/">Wallboard</a></p></div>
+      <label class="search" hidden><span>Search</span> <input type="search" id="search" placeholder="Search modules" autocomplete="off"></label>
     </div>
   </header>
-  <main class="wide">
-    <div class="categories">
-    <section class="category" id="support" style="--n: 1">
-      <h2>Support</h2>
-      <p>Tickets, projects and the service desk.</p>
-      <ul class="cards">
-        <li class="card" id="wallboard" data-words="wallboard open tickets on a big screen put your service desk on the office tv. one look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it. what&#039;s due next who has what things move a link for every tv only where you allow it numbers you can trust"><img src="img/wallboard.png" alt="" loading="lazy"><h3><a href="wallboard/">Wallboard</a></h3><p>Open tickets on a big screen</p></li>
+  <main class="wide sides">
+    <nav class="side" aria-label="Categories">
+      <h2>Categories</h2>
+      <ul class="categories"><li><a href="#all" class="on">All modules <span>1</span></a></li><li><a href="#support" title="Tickets, projects and the service desk.">Support <span>1</span></a></li><li><span class="empty" title="Contacts, assets, networks and passwords.">Clients <span>0</span></span></li><li><span class="empty" title="Quotes, invoices and contracts.">Billing <span>0</span></span></li><li><span class="empty" title="What your clients see.">Client portal <span>0</span></span></li><li><span class="empty" title="The work and the money, in numbers.">Reports <span>0</span></span></li><li><span class="empty" title="ITFlow and your other tools.">Integrations <span>0</span></span></li><li><span class="empty" title="Users, security and upkeep.">Admin <span>0</span></span></li><li><span class="empty" title="Small repairs to ITFlow itself.">Fixes <span>0</span></span></li></ul>
+      <h2>Missing something?</h2>
+      <p><a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Ask for a module</a></p>
+      <h2>New here?</h2>
+      <p><a href="#know">Before you install</a></p>
+    </nav>
+    <div>
+      <div class="tabs" id="sort" hidden><button type="button" data-by="updated">Last updated</button><button type="button" data-by="added">Newest</button><button type="button" data-by="downloads">Most downloaded</button><button type="button" data-by="likes">Most liked</button><button type="button" data-by="name">A to Z</button></div>
+      <ul class="list" id="list">
+        <li class="row" id="wallboard" data-category="support" data-words="wallboard your service desk on the office tv put your service desk on the office tv. one look tells everyone what&#039;s waiting, what&#039;s late and who&#039;s on it. support what&#039;s due next who has what things move a link for every tv only where you allow it numbers you can trust" data-name="wallboard" data-updated="2026-12-18" data-added="2026-12-18" data-issue="1">
+          <img src="img/wallboard.svg" alt="" width="56" height="56">
+          <div><h3><a href="wallboard/">Wallboard</a> <span class="version">1.1.1</span></h3>
+            <p>Your service desk on the office TV</p>
+            <p class="by">Mads Iversen, <time datetime="2026-12-18">18 Dec 2026</time>, Support</p></div>
+          <div class="numbers"><span class="stat" data-stat="downloads" data-of="wallboard" data-one="download" data-many="downloads" hidden></span><span class="stat" data-stat="likes" data-of="wallboard" data-one="like" data-many="likes" hidden></span><span>Updated <time datetime="2026-12-18">18 Dec 2026</time></span></div>
+        </li>
       </ul>
-    </section>
-    <aside style="--n: 3">
-      <h2>What's missing in your ITFlow?</h2>
-      <p>Tell me, and it might be the next module. <a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Ask for a module</a></p>
-    </aside>
-    </div>
-    <p class="nothing" hidden>Nothing like that here yet.</p>
+      <p class="nothing" hidden>Nothing like that here yet. <a href="https://github.com/MydsiIversen/itflow-modules/issues/new?title=Module%20request%3A%20">Ask for it</a>.</p>
     <section class="know" id="know">
       <h2>Before you install</h2>
       <dl>
@@ -49,8 +56,13 @@
         <dd>No, modules stay. Fixes are different: they change ITFlow's own files, so an update takes them out. The installer gives you a line for cron that puts them back.</dd></div>
         <div><dt>How do I update or remove one?</dt>
         <dd><code>sudo -u www-data php scripts/custom/modules.php update</code>, or <code>remove</code> and its name. After restoring an ITFlow backup, run <code>restore</code>.</dd></div>
+        <div><dt>Does it call home?</dt>
+        <dd>No. GitHub counts how often a version is downloaded, and that is the number you see here.</dd></div>
+        <div><dt>Who makes these?</dt>
+        <dd>I do, for my own ITFlow too. They are free, and the source is open under the same license as ITFlow.</dd></div>
       </dl>
     </section>
+    </div>
   </main>
   <footer class="wide">
     <p>Made by <a href="https://github.com/MydsiIversen">Mads Iversen</a>. Not made or endorsed by the <a href="https://itflow.org">ITFlow</a> project, so please <a href="https://github.com/MydsiIversen/itflow-modules/issues">report problems here</a>, not to them. <a href="https://github.com/MydsiIversen/itflow-modules">Source</a>, AGPL-3.0.</p>

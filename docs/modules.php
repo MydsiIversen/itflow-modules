@@ -78,7 +78,7 @@ function storeMain(array $args): int
         throw new StoreStop("\"$name\" is not a module name.");
     }
 
-    $store = new Store(storeRoot(), $from, isset($flags['--quiet']));
+    $store = new Store(storeRoot(), $from, isset($flags['--quiet']), $from === STORE_URL && !preg_grep('/^--from=/', $args));
     switch ($command) {
         case 'list':
             $store->list();
@@ -130,7 +130,8 @@ class Store
     private ?array $catalogue = null;
     private $lock;
 
-    public function __construct(private string $root, private string $from, private bool $quiet)
+    /** $releases: take packages from their GitHub release, where GitHub counts downloads. Not with --from */
+    public function __construct(private string $root, private string $from, private bool $quiet, private bool $releases = false)
     {
         chdir($root);
         umask(0022);
@@ -199,7 +200,12 @@ class Store
             }
             return $body;
         }
-        $curl = curl_init("{$this->from}/$path");
+        return $this->download("{$this->from}/$path");
+    }
+
+    private function download(string $url): string
+    {
+        $curl = curl_init($url);
         $body = '';
         curl_setopt_array($curl, [
             CURLOPT_FOLLOWLOCATION => true,
@@ -216,7 +222,7 @@ class Store
         $ok = curl_exec($curl);
         $status = curl_getinfo($curl, CURLINFO_RESPONSE_CODE);
         if (!$ok || $status !== 200) {
-            throw new StoreStop("Can't fetch {$this->from}/$path (" . ($ok ? "answer $status" : curl_error($curl)) . ')');
+            throw new StoreStop("Can't fetch $url (" . ($ok ? "answer $status" : curl_error($curl)) . ')');
         }
         return $body;
     }
@@ -260,7 +266,17 @@ class Store
     private function package(string $slug): array
     {
         $entry = $this->entry($slug);
-        $json = $this->fetch($entry['file']);
+        $json = '';
+        if ($this->releases && !empty($entry['release'])) {
+            try {
+                $json = $this->download($entry['release']);
+            } catch (StoreStop $e) {
+                // The same file is in the catalogue's own folder
+            }
+        }
+        if (!hash_equals($entry['sha256'], hash('sha256', $json))) {
+            $json = $this->fetch($entry['file']);
+        }
         if (!hash_equals($entry['sha256'], hash('sha256', $json))) {
             throw new StoreStop("$slug is not the file the catalogue describes, so it was not installed.");
         }

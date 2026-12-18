@@ -1,16 +1,17 @@
 {
     "format": 1,
-    "serial": 1797599454,
-    "installer_sha256": "50bd7d94139f6d24efad90c92e015d06bcff3b006112b8a18c7754067ba4b964",
+    "serial": 1797601203,
+    "installer_sha256": "47ee09365d7488c69ae98aa1ef099f63753eaac26d1ef61cb78962e7f027b547",
     "packages": {
         "wallboard": {
             "kind": "module",
             "name": "Wallboard",
-            "summary": "Open tickets on a big screen",
+            "summary": "Your service desk on the office TV",
             "version": "1.1.1",
             "itflow_min": "26.12.12",
             "where": "It is in the agent menu, with all its settings.",
             "file": "packages/wallboard-1.1.1.json",
+            "release": "https://github.com/MydsiIversen/itflow-modules/releases/download/wallboard-1.1.1/wallboard-1.1.1.json",
             "sha256": "43eb5e06969459ba950b3a537c9b2d18684d903aab7c54e53c263f1d698954f0"
         }
     }
