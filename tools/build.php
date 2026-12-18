@@ -169,7 +169,12 @@ foreach (array_keys($packages) as $slug) {
 @mkdir("$out/help", 0755, true);
 file_put_contents("$out/help/index.html", helpPage('img/' . array_key_first($packages) . '.png'));
 copy('tools/mark.svg', "$out/mark.svg");
-copy('tools/page.css', "$out/page.css");
-copy('tools/page.js', "$out/page.js");
+// Those of earlier pages stay for a day, for browsers that still have such a page
+foreach (glob("$out/page*.{css,js}", GLOB_BRACE) as $file) {
+    filemtime($file) < time() - 86400 && unlink($file);
+}
+foreach (['page.css', 'page.js'] as $file) {
+    copy("tools/$file", "$out/" . asset($file));
+}
 touch("$out/.nojekyll");
 echo count($packages) . " package(s), serial {$index['serial']}\n";

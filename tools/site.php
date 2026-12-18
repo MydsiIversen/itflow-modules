@@ -25,6 +25,15 @@ function e($text): string
     return htmlspecialchars((string) $text, ENT_QUOTES);
 }
 
+/**
+ * The name page.css or page.js is published under, which changes with its content. Browsers keep a page for
+ * ten minutes, so one from before an update has to find the styling it was made with, not the new one.
+ */
+function asset(string $file): string
+{
+    return pathinfo($file, PATHINFO_FILENAME) . '-' . substr(hash_file('sha256', __DIR__ . "/$file"), 0, 8) . '.' . pathinfo($file, PATHINFO_EXTENSION);
+}
+
 /** A page in the layout. $base leads from it back to the front page's folder, $here is its place in the top bar. */
 function layout(string $title, string $description, string $picture, string $base, string $here, string $body): string
 {
@@ -34,7 +43,7 @@ function layout(string $title, string $description, string $picture, string $bas
         $nav .= "<a href=\"$address\"" . ($place === $here ? ' class="on"' : '') . ">$name</a>";
     }
     return strtr(file_get_contents(__DIR__ . '/layout.html'), ['{{title}}' => e($title), '{{description}}' => e($description), '{{picture}}' => e(SITE . $picture),
-        '{{base}}' => $base, '{{home}}' => $home, '{{nav}}' => $nav, '{{repo}}' => REPO, '{{body}}' => $body]);
+        '{{base}}' => $base, '{{css}}' => asset('page.css'), '{{js}}' => asset('page.js'), '{{home}}' => $home, '{{nav}}' => $nav, '{{repo}}' => REPO, '{{body}}' => $body]);
 }
 
 function helpPage(string $picture): string
