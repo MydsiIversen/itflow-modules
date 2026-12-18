@@ -1,4 +1,4 @@
-// Wallboard: keeps the board fresh, runs the countdowns, and moves things instead of swapping them
+// Wallboard: keeps the board fresh, colours what is due, and moves things instead of swapping them
 (function () {
     const EVERY = 10;        // seconds between two looks at ITFlow
     const SOON = 30 * 60;    // a deadline closer than this is amber
@@ -101,23 +101,11 @@
 
     // ---------- clocks ----------
 
-    function span(seconds) {
-        const two = (number) => String(number).padStart(2, '0');
-        if (seconds < 3600) {
-            return Math.floor(seconds / 60) + ':' + two(seconds % 60);
-        }
-        if (seconds < 2 * 86400) {
-            return Math.floor(seconds / 3600) + ' h ' + two(Math.floor(seconds % 3600 / 60)) + ' min';
-        }
-        return Math.floor(seconds / 86400) + ' days';
-    }
-
     function tick() {
         const now = Math.floor((Date.now() + skew) / 1000);
         clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         board.querySelectorAll('[data-due]').forEach((row) => {
             const left = row.dataset.due - now;
-            row.querySelector('.due').textContent = left >= 0 ? 'in ' + span(left) : span(-left) + ' late';
             const look = left < 0 ? 'late' : (left <= SOON ? 'warn' : '');
             // It ran out while we were looking
             if (look === 'late' && row.className === 'warn' && motion() !== 'off') {

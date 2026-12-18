@@ -67,6 +67,8 @@ if ($wallboard['view'] !== 'numbers') {
         <?php while ($row = mysqli_fetch_assoc($wallboard_sql)) {
             $ticket_id = intval($row['ticket_id']);
             $due = intval(strtotime($row['wallboard_due']));
+            // Day, hour and minute - with the year and month in front when it isn't this year
+            $due_text = date(date('Y', $due) === date('Y') ? 'd:H:i' : 'y:m:d:H:i', $due);
             $number = escapeHtml($row['ticket_prefix'] . $row['ticket_number']);
             $subject = $wallboard['details'] ? escapeHtml($row['ticket_subject']) : '';
             $client = escapeHtml(ticketClientLabel($row));
@@ -74,7 +76,7 @@ if ($wallboard['view'] !== 'numbers') {
             $agent = escapeHtml($row['user_name']);
             ?>
             <tr data-key="ticket-<?= $ticket_id ?>" data-due="<?= $due ?>">
-                <td class="due"><?= escapeHtml(timeAgo($row['wallboard_due'])) ?></td>
+                <td class="due"><?= $due_text ?></td>
                 <td class="subject"><span class="number"><?= $number ?></span> <?= $subject ?></td>
                 <?php if ($wallboard['details']) { ?><td><?= $client ?></td><?php } ?>
                 <td><?= $priority ?></td>

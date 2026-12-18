@@ -23,6 +23,14 @@ $count = fn(string $table) => $mysqli->query("SELECT COUNT(*) FROM mod_wallboard
 $mysqli->query("INSERT INTO clients SET client_name = 'Secret Client', client_currency_code = 'USD'");
 $mysqli->query("INSERT INTO tickets SET ticket_prefix = 'T-', ticket_number = 7, ticket_subject = 'Secret subject', ticket_details = '', ticket_status = 1, ticket_created_by = 0,
     ticket_priority = 'High', ticket_client_id = {$mysqli->insert_id}, ticket_due_at = NOW() + INTERVAL 1 HOUR, ticket_created_at = NOW()");
+$mysqli->query("INSERT INTO tickets SET ticket_prefix = 'T-', ticket_number = 8, ticket_subject = 'Far away', ticket_details = '', ticket_status = 1, ticket_created_by = 0,
+    ticket_priority = 'Low', ticket_client_id = 0, ticket_due_at = NOW() + INTERVAL 400 DAY, ticket_created_at = NOW()");
+[, $body] = ask("{$start}board.php");
+foreach ([7, 8] as $number) {
+    [$year, $long, $short] = $mysqli->query("SELECT YEAR(ticket_due_at), DATE_FORMAT(ticket_due_at, '%y:%m:%d:%H:%i'), DATE_FORMAT(ticket_due_at, '%d:%H:%i') FROM tickets WHERE ticket_number = $number")->fetch_row();
+    $want = $year == date('Y') ? $short : $long;
+    check("due is shown as $want", str_contains($body, "<td class=\"due\">$want</td>"), strip_tags($body));
+}
 
 [$status, $page] = ask($start);
 $token = preg_match('/name="csrf_token" value="([^"]+)"/', $page, $m) ? $m[1] : '';
