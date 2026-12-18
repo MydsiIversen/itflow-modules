@@ -222,7 +222,7 @@ function card(string $slug, array $info, array $package, string $folder, bool $f
         . "      <p class=\"meta\">Version {$e($info['version'])}, for $fits. " . adds($package, 'mod_' . str_replace('-', '_', $slug) . '__') . "</p>\n"
         . '      <p class="actions">' . demoButton($info) . ' <a href="' . REPO . '/tree/main/' . ($kind === 'fix' ? 'fixes' : 'modules') . "/$slug\">Read the source</a></p>\n";
     foreach ($info['images'] ?? [] as $image) {
-        $html .= "      <figure class=\"shot\"><a href=\"img/$slug-{$image['file']}\"><img src=\"img/$slug-{$image['file']}\" alt=\"\" loading=\"lazy\"></a><figcaption>{$e($image['caption'])}</figcaption></figure>\n";
+        $html .= "      <figure class=\"shot\"><a href=\"img/$slug-{$image['file']}\"><img src=\"img/$slug-{$image['file']}\" alt=\"See it larger\" loading=\"lazy\"></a><figcaption>{$e($image['caption'])} Click it to see it larger.</figcaption></figure>\n";
     }
     return $html
         . (empty($info['issue']) ? '' : "      <section class=\"comments\" data-issue=\"" . intval($info['issue']) . "\">\n"

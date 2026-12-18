@@ -11,15 +11,15 @@ html { scroll-behavior: smooth; }
 body { margin: 0; background: var(--ground); color: var(--text); font: 1.0625rem/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
 .wide { max-width: 74rem; margin: 0 auto; padding-inline: 1.5rem; }
 h1, h2 { font-family: "Barlow Semi Condensed", system-ui, sans-serif; font-weight: 600; line-height: 1.1; text-wrap: balance; }
-h1 { margin: 0 0 1rem; font-size: clamp(2.4rem, 5vw, 3.6rem); }
+h1 { margin: 0 0 1rem; font-size: clamp(2.2rem, min(4.5vw, 8vh), 3.4rem); }
 h2 { margin: 0 0 .5rem; font-size: clamp(1.9rem, 3.5vw, 2.5rem); }
 h3 { margin: 0 0 .25rem; font-size: 1.0625rem; }
 p { margin: 0 0 1rem; }
 a { color: var(--link); }
 img, video { display: block; width: 100%; height: auto; }
 
-header { background: var(--night); color: #eef2f5; }
-.hero { display: grid; grid-template-columns: 2fr 3fr; gap: 3.5rem; align-items: center; padding-block: 4rem 4.5rem; }
+header { background: var(--night); color: #eef2f5; overflow: hidden; }
+.hero { display: grid; grid-template-columns: 2fr 3fr; gap: 3.5rem; align-items: center; padding-block: clamp(2rem, 6vh, 4rem) clamp(3rem, 7vh, 4.5rem); }
 .hero > * { min-width: 0; }
 .hero p { font-size: 1.2rem; color: #b6c4cf; }
 .hero .actions { margin: 1.8rem 0 0; }
@@ -30,7 +30,8 @@ header { background: var(--night); color: #eef2f5; }
 .button:hover { background: #ffd071; }
 :focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
 
-.tv { position: relative; margin: 0; padding: .55rem; background: #04070a; border-radius: .7rem; box-shadow: 0 0 0 1px #33404c, 0 1.6rem 3rem -1rem #000; }
+/* Never taller than the screen it is seen on: 16:9, with room for what is around it */
+.tv { position: relative; width: 100%; max-width: max(20rem, calc((100vh - 10rem) * 16 / 9)); margin: 0; padding: .55rem; background: #04070a; border-radius: .7rem; box-shadow: 0 0 0 1px #33404c, 0 1.6rem 3rem -1rem #000; }
 .tv video, .tv img { border-radius: .25rem; }
 /* Under the screen, so it covers nothing */
 .pause { position: absolute; right: 0; top: calc(100% + .6rem); padding: .2rem .7rem; border: 0; border-radius: .4rem; background: none; color: #8fa1af; font: inherit; font-size: .9rem; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
@@ -40,15 +41,19 @@ nav ul { display: flex; flex-wrap: wrap; gap: .8rem; list-style: none; margin: 2
 nav a { display: block; padding: .6rem 1rem; border: 1px solid var(--line); border-radius: .45rem; background: var(--panel); color: var(--quiet); text-decoration: none; }
 nav strong { color: var(--text); margin-right: .4rem; }
 
-article { padding: 4rem 0; border-bottom: 1px solid var(--line); }
+article { padding: 3.2rem 0; border-bottom: 1px solid var(--line); }
 .lead { max-width: 42rem; font-size: 1.3rem; line-height: 1.5; color: var(--quiet); }
 .kind { vertical-align: middle; font-size: 1rem; padding: .1rem .6rem; border: 1px solid var(--line); border-radius: 1rem; }
 article .tv { margin: 2rem 0; }
 .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.8rem 2.5rem; list-style: none; margin: 2.2rem 0 2.5rem; padding: 0; }
 .features p { margin: 0; color: var(--quiet); }
-.shot { margin: 2.8rem 0 0; max-width: 52rem; }
+.shot { display: grid; grid-template-columns: 17rem minmax(0, 24rem); gap: 1.5rem; align-items: center; margin: 2.2rem 0 0; }
+.shot a { cursor: zoom-in; }
 .shot img { border: 1px solid var(--line); border-radius: .5rem; }
-figcaption { margin-top: .6rem; color: var(--quiet); font-size: .95rem; }
+figcaption { color: var(--quiet); }
+.large { width: fit-content; max-width: 94vw; max-height: 92vh; padding: 0; border: 0; border-radius: .5rem; overflow: hidden; background: none; cursor: zoom-out; }
+.large::backdrop { background: rgb(8 12 16 / .8); }
+.large img { width: auto; max-width: 94vw; max-height: 92vh; }
 
 code { font: .92em/1.5 ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace; overflow-wrap: anywhere; }
 .install { display: flex; align-items: center; gap: 1rem; padding: 1rem 1.2rem; border-radius: .5rem; background: var(--night); color: #eef2f5; }
@@ -79,5 +84,6 @@ footer { padding-block: 1rem 4rem; color: var(--quiet); font-size: .95rem; }
 @media (max-width: 38rem) {
     .features, .know dl { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
     .install { flex-direction: column; align-items: stretch; }
+    .shot { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
