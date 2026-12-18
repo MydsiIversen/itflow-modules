@@ -1,0 +1,86 @@
+{
+    "name": "European invoices",
+    "version": "1.0.0",
+    "category": "billing",
+    "added": "2026-12-18",
+    "summary": "E-invoices and invoices in your client's language",
+    "description": "Turns your ITFlow invoices into the e-invoices Europe asks for: a PDF in the client's language with the e-invoice built in, and separate files for XRechnung and Peppol.",
+    "features": [
+        {
+            "title": "One PDF for people and machines",
+            "text": "The client reads the PDF, their bookkeeping reads the e-invoice inside it. That's what Germany calls ZUGFeRD and France calls Factur-X."
+        },
+        {
+            "title": "XRechnung and Peppol",
+            "text": "Choose it for a client and you get the XML file as well, for the German public sector or for your Peppol provider."
+        },
+        {
+            "title": "Ten languages",
+            "text": "English, Czech, Danish, Dutch, French, German, Italian, Polish, Portuguese and Spanish. Dates and amounts follow the language too."
+        },
+        {
+            "title": "Scan to pay",
+            "text": "Invoices in euro get a code that banking apps in Europe can read. It fills in the account, the amount and the invoice number."
+        },
+        {
+            "title": "Says what's missing",
+            "text": "No VAT ID, no country, no reason for leaving out VAT? Each invoice tells you what to fill in, with a link to the place."
+        },
+        {
+            "title": "Send it from here",
+            "text": "Emails the invoice in the client's language through ITFlow's own mail queue, and notes it in the invoice's history."
+        }
+    ],
+    "steps": [
+        "Open European invoices in ITFlow's menu and fill in Your details once: your IBAN, and your company number if your country wants it.",
+        "Check that your VAT ID in Company details starts with your country's letters, like DE123456789.",
+        "Make an invoice in ITFlow as usual. It shows up in the list, which tells you if something is missing.",
+        "Press Send to email it in the client's language, or PDF to download it. A draft becomes an e-invoice once it's sent.",
+        "Click a client's language to choose another one, or to switch them to XRechnung or Peppol."
+    ],
+    "questions": [
+        {
+            "question": "Does it send through Peppol?",
+            "answer": "No. It makes the file, and your Peppol provider sends it. Most providers let you upload a file or email it to them."
+        },
+        {
+            "question": "What about the invoices ITFlow sends by itself?",
+            "answer": "They stay as they are, in English and without the e-invoice. That goes for recurring invoices and reminders too. Send the European one from this module."
+        },
+        {
+            "question": "How do I know the files are right?",
+            "answer": "Sample invoices of each kind pass the German validator for XRechnung and for Peppol, and the Mustang validator for the PDFs. If you charge VAT on many lines, the total can be a cent off what a strict checker works out, because ITFlow rounds each line. The rules allow that."
+        },
+        {
+            "question": "Can it read e-invoices I receive?",
+            "answer": "No, it only makes them."
+        },
+        {
+            "question": "Which invoices can't become e-invoices?",
+            "answer": "Those with a discount taken off after tax, and those with a tax rate made of several taxes. You still get the PDF, and the list says why."
+        },
+        {
+            "question": "Does it replace my accountant?",
+            "answer": "No. It writes down the VAT that is on your invoice. Whether that's the right VAT is for you and your accountant."
+        }
+    ],
+    "changes": {
+        "1.0.0": {
+            "date": "2026-12-18",
+            "text": "The first version."
+        }
+    },
+    "itflow_min": "26.12.12",
+    "demo": "/agent/custom/european-invoices/",
+    "where": "It is in the agent menu, with all its settings.",
+    "screenshot_alt": "A French invoice made by the module, in front of a Danish and a German one",
+    "links": [
+        {
+            "name": "European invoices",
+            "description": "E-invoices and invoices in your client's language",
+            "uri": "/agent/custom/european-invoices/",
+            "icon": "file-invoice",
+            "menu": "agent"
+        }
+    ]
+}
